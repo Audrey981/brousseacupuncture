@@ -7,7 +7,8 @@ installé une moitié de l'année à **Bristol** (Angleterre) et l'autre à **Sa
 Astro, site statique bilingue (anglais par défaut, français sous `/fr`), **sans cookie,
 sans traceur, sans ressource chargée depuis un site tiers**. Contenus modifiables par Sebastian
 dans **Pages CMS** ; mise en ligne automatique chez l'hébergeur après chaque modification
-(hébergement et nom de domaine pas encore pris : voir « Mise en ligne »).
+(hébergement et nom de domaine prévus chez Amen, comptes pas encore créés : voir « Mise en ligne »).
+L'ancien site (acupuncture-enfants.fr) n'est pas conservé : aucune redirection à prévoir.
 
 À relire avec Sebastian avant la mise en ligne : [`CONTENU-A-VALIDER.md`](CONTENU-A-VALIDER.md).
 Mots-clés visés par chaque page : [`MOTS-CLES.md`](MOTS-CLES.md).
@@ -117,7 +118,7 @@ dans l'organisation de Sebastian (ses identifiants d'hébergement restent ainsi 
 Site en `noindex`, `robots.txt` bloquant. GitHub Pages sur un dépôt **privé** demande une offre
 payante (GitHub Team) : sinon, rendre le dépôt public — il ne contient aucun secret — ou s'en passer.
 
-### Production (hébergement mutualisé, une fois choisi)
+### Production (hébergement mutualisé Amen, une fois les comptes créés)
 
 | Type | Nom | Valeur |
 | :-- | :-- | :-- |

@@ -11,11 +11,12 @@ const { lang, page } = Astro.props;
 const t = ui[lang];
 ---
 <header class="site-header">
-  <a class="header-logo" href={lien('home', lang)} aria-label={`${siteConfig.name}, ${t.homeAria}`}>
+  <a class="header-logo" href={lien('home', lang)}>
     <Image src={logo} alt="" height={64} loading="eager" />
     <span class="marque">
       <span class="marque-nom">{siteConfig.name}</span>
       <span class="marque-activite">{t.tagline}</span>
+      <span class="sr-only"> – {t.homeAria}</span>
     </span>
   </a>
 

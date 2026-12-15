@@ -4,6 +4,9 @@ import { siteConfig } from '../config/site.ts';
 import { withBase, absoluteUrl } from '../utils/url.ts';
 import { langues, locales, urlAbsolue, type Lang, type PageKey } from '../i18n/routes.ts';
 import { racine, praticien, cabinet } from '../utils/schema.ts';
+// Polices du haut de page préchargées : évite le décalage du texte à leur arrivée (CLS)
+import policeTexte from '../fonts/ZenKakuGothicNew-400.woff2?url';
+import policeTitre from '../fonts/ShipporiMincho-700.woff2?url';
 
 interface Props {
   title: string;
@@ -81,6 +84,8 @@ const csp = [
 <meta http-equiv="Content-Security-Policy" content={csp} />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="preload" href={policeTexte} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={policeTitre} as="font" type="font/woff2" crossorigin />
 
 <title>{title}</title>
 <meta name="description" content={description} />

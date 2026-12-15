@@ -49,7 +49,7 @@ const { titre = t.titre, texte = t.texte } = Astro.props;
       <a class="bouton-clair" href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer">{t.whatsapp}<span class="sr-only"> {ui[lang].newTab}</span></a>
       <a class="bouton-clair" href={`mailto:${siteConfig.email}`}>{t.email}</a>
     </div>
-    <p class="appel-numero"><a href={`tel:${siteConfig.telephone}`}>{siteConfig.telephoneAffiche}</a> · <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
+    <p class="appel-numero"><a href={`tel:${siteConfig.telephone}`}>{siteConfig.telephoneAffiche}</a><span class="appel-separateur" aria-hidden="true"> · </span><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
     <p class="appel-lien"><a href={lien('contact', lang)}>{t.clinics}</a></p>
   </div>
 </section>
@@ -90,6 +90,16 @@ const { titre = t.titre, texte = t.texte } = Astro.props;
 .appel-numero {
   margin: 1.25rem 0 0;
   font-size: var(--text-sm);
+}
+
+@media (max-width: 600px) {
+  .appel-separateur {
+    display: none;
+  }
+
+  .appel-numero a {
+    display: block;
+  }
 }
 
 .appel-numero a:hover {
