@@ -1,146 +1,187 @@
-# Modèle de site vitrine (Astro)
+# brousseacupuncture.com
 
-Base réutilisable pour les sites vitrines : Astro, site statique, **sans cookie, sans traceur,
-sans ressource chargée depuis un site tiers**, télémétrie d'Astro désactivée.
+Site de **Sebastian Brousse**, acupuncteur japonais (Toyohari, Shonishin, moxibustion),
+installé une moitié de l'année à **Bristol** (Angleterre) et l'autre à **Sainte-Anne-sur-Vilaine**
+(Ille-et-Vilaine). Réalisé par Pas à page à partir du modèle `Audrey981/astro-template`.
 
-## Démarrer un nouveau projet
+Astro, site statique bilingue (anglais par défaut, français sous `/fr`), **sans cookie,
+sans traceur, sans ressource chargée depuis un site tiers**. Contenus modifiables par Sebastian
+dans **Pages CMS** ; mise en ligne automatique chez **Amen** après chaque modification.
 
-1. Copier ce dépôt (bouton « Use this template » sur GitHub, ou copie du dossier sans `.git`).
-2. `npm install`
-3. Personnaliser **`src/config/site.ts`** : nom, domaine, coordonnées, mentions légales,
-   hébergeur (`hebergeurs.ovh`, `hebergeurs.amen`…), navigation, crédits.
-4. Remplacer les images d'exemple de `src/images/` (mêmes noms, ou adapter les imports),
-   le logo `src/images/logo.svg`, les favicons et `og-image.jpg` dans `public/`.
-5. Rédiger les textes des pages dans `src/pages/`.
-6. Adapter les couleurs et polices dans `src/styles/global.css` (bloc `:root`).
-7. Supprimer `src/pages/composants.astro` si la vitrine des composants n'est pas utile en ligne
-   (elle n'est de toute façon ni indexée ni dans le plan du site).
-8. Changer `name` dans `package.json`.
+À relire avec Sebastian avant la mise en ligne : [`CONTENU-A-VALIDER.md`](CONTENU-A-VALIDER.md).
 
 ## Commandes
 
 | Commande | Action |
 | :-- | :-- |
+| `npm install` | Installe les dépendances (Node 22.12 ou plus) |
 | `npm run dev` | Serveur local sur `localhost:4321` |
-| `npm run build` | Site de production dans `dist/` (OVH, Amen) |
+| `npm run build` | Site de production dans `dist/` |
 | `npm run build:github` | Même chose, en « noindex » (préproduction) |
 | `npm run preview` | Prévisualise `dist/` |
 | `npm run check-externes` | Vérifie `dist/` : aucune ressource externe, aucun script inline, aucun traceur |
-| `npm run check-seo` | Vérifie `dist/` : canoniques, plan du site, H1, titres, images, données structurées, Open Graph |
+| `npm run check-seo` | Vérifie `dist/` : canoniques, hreflang réciproques, plan du site, H1, titres, images, JSON-LD, Open Graph |
 
-Tous les scripts définissent `ASTRO_TELEMETRY_DISABLED=1` (syntaxe Linux/macOS).
-Pour le désactiver aussi en dehors des scripts : `npx astro telemetry disable`.
+## Organisation
 
-## Hébergement
+| Dossier / fichier | Contenu |
+| :-- | :-- |
+| `src/config/site.ts` | Nom, domaine, coordonnées, **les deux cabinets**, mentions légales, hébergeur |
+| `src/i18n/routes.ts` | Correspondance des adresses anglaises et françaises (slugs traduits) |
+| `src/i18n/ui.ts` | Textes communes (menu, boutons, pied de page) et formats de date |
+| `src/i18n/soins.ts` | Textes des cartes « soins » |
+| `src/views/*.astro` | **Contenu des pages**, version anglaise et française côte à côte |
+| `src/pages/` et `src/pages/fr/` | Fichiers minces qui affichent une vue dans une langue |
+| `src/content/` | Contenus modifiables dans Pages CMS (bandeau, calendrier, tarifs, actualités, ateliers, galerie) |
+| `src/assets/uploads/` | Photos envoyées depuis Pages CMS |
+| `src/images/` | Logo, cerisier, photos des pages (améliorées, voir plus bas) |
+| `src/data/kanji.json` | Tracés SVG des kanji décoratifs (pas de police japonaise à charger) |
+| `src/utils/schema.ts` | Données structurées (praticien, deux cabinets, service, FAQ, fil d'Ariane) |
 
-### GitHub Pages (préproduction)
-Le workflow `.github/workflows/deploy.yml` compile et publie à chaque push sur `main`.
-Dans le dépôt : **Settings → Pages → Source : GitHub Actions**.
-- Le préfixe d'URL (`/nom-du-depot`) est géré automatiquement (`BASE_PATH`).
-- Le site y est en `noindex` et le `robots.txt` bloque tout : seule la version finale est indexée.
+### Adresses des pages
 
-### OVH, Amen (production)
-1. `npm run build` puis `npm run check-externes` et `npm run check-seo`
-2. Envoyer **le contenu** de `dist/` en **SFTP** (FileZilla : protocole « SFTP », port 22), jamais en FTP simple
-   (identifiants et fichiers transmis en clair), de préférence avec un compte dédié au site, à la racine du site :
-   dossier `www/` chez OVH, dossier racine indiqué par Amen.
-   Le fichier caché `.htaccess` doit être envoyé aussi (afficher les fichiers cachés dans le client SFTP).
-3. Activer le certificat SSL (Let's Encrypt) dans l'espace client de l'hébergeur.
+| Anglais | Français |
+| :-- | :-- |
+| `/` | `/fr` |
+| `/moxibustion` | `/fr/moxibustion` |
+| `/babies-children` | `/fr/bebes-enfants` |
+| `/fertility-pregnancy` | `/fr/fertilite-grossesse` |
+| `/facial-acupuncture` | `/fr/acupuncture-faciale` |
+| `/ear-acupuncture` | `/fr/auriculotherapie` |
+| `/gallery` | `/fr/galerie` |
+| `/workshops-courses` | `/fr/ateliers-formations` |
+| `/about` | `/fr/a-propos` |
+| `/contact` | `/fr/contact` |
+| `/legal-notice`, `/privacy` | `/fr/mentions-legales`, `/fr/confidentialite` |
 
-`public/.htaccess` (testé sur Apache 2.4) : HTTPS forcé, URL sans `.html` ni `/` final,
-page 404, en-têtes de sécurité, cache longue durée pour `/_astro/`.
-La redirection vers `www.` est commentée : à activer selon le domaine.
+Pour un lien interne : `lien('contact', lang)` (de `src/i18n/routes.ts`), jamais d'adresse en dur.
 
-## Confidentialité et sécurité
+## SEO bilingue
 
-- Polices hébergées sur le site (`src/fonts/`), apparition au défilement en CSS pur
-  (attribut `data-apparition`, sans bibliothèque ni JavaScript) : rien n'est chargé ailleurs.
-- Politique de sécurité du contenu (`Content-Security-Policy`) dans chaque page (`Head.astro`)
-  et dans `.htaccess` : tout doit venir du site lui-même. Les scripts ne sont jamais intégrés
-  dans le HTML (`assetsInlineLimit: 0` dans `astro.config.mjs`).
-- Pas de formulaire de contact : contact par téléphone / e-mail. Le composant `Formulaire.astro`
-  est conservé pour mémoire mais n'envoie plus vers un service tiers (voir son en-tête).
-- Liens vers des cartes ou réseaux sociaux : simples liens, rien n'est intégré.
-- Aucun secret dans ce dépôt (`.env` est ignoré par git, voir `.env.example`).
+- Une page par langue, chacune avec sa canonique, ses balises `hreflang` (`en`, `fr`, `x-default` → anglais)
+  et les mêmes liens dans le plan du site (`sitemap-index.xml`). `check-seo` vérifie qu'ils sont réciproques.
+- Ciblage par **langue** et non par pays (`en` et non `en-GB`) : les anglophones installés en Bretagne
+  trouvent la version anglaise, les Français de Bristol la version française.
+- Textes adaptés à chaque pays (termes NHS/GP/midwife côté anglais ; sage-femme, médecin traitant,
+  communes bretonnes côté français), et non une traduction mot à mot.
+- Deux entités `HealthAndBeautyBusiness` (Bristol et Sainte-Anne-sur-Vilaine) reliées au même praticien.
+- **À faire par Sebastian** : deux fiches Google Business Profile (une par cabinet), avec le même nom,
+  le même téléphone et un lien vers `https://brousseacupuncture.com/contact` (Bristol) et
+  `https://brousseacupuncture.com/fr/contact` (France). Les horaires « saisonniers » s'y indiquent
+  en fermetures temporaires.
+
+## Pages CMS (espace d'édition de Sebastian)
+
+Configuration : `.pages.yml`. Sebastian peut modifier, sans toucher au code :
+
+- le **bandeau** en haut du site (afficher / masquer, texte FR/EN, lien) ;
+- le **calendrier** des périodes de présence (France et Angleterre) ;
+- les **tarifs** des deux pays ;
+- les **actualités** (texte + photo) ;
+- les **ateliers & formations** (une fiche par atelier ; les ateliers passés passent seuls dans « passés ») ;
+- la **galerie** (photos, textes alternatifs, légendes).
+
+Les champs se terminent par « (anglais) » ou « (français) ». L'anglais est obligatoire ;
+si le français est vide, le site français reprend l'anglais.
+
+Mise en place :
+1. Se connecter sur [app.pagescms.org](https://app.pagescms.org) avec le compte GitHub qui possède le dépôt.
+2. Installer l'application GitHub « Pages CMS » sur le dépôt `brousseacupuncture` uniquement.
+3. Inviter Sebastian (par e-mail) depuis Pages CMS : il n'a pas besoin de compte GitHub.
+
+Chaque enregistrement crée un commit sur `main`, ce qui relance la mise en ligne (2 à 3 minutes).
+Le site est aussi reconstruit chaque nuit : les périodes et ateliers passés disparaissent d'eux-mêmes.
+
+## Mise en ligne
+
+Workflow : `.github/workflows/deploy.yml`.
+
+### Préproduction (GitHub Pages)
+**Settings → Pages → Source : GitHub Actions.** Site en `noindex`, `robots.txt` bloquant.
+(GitHub Pages sur un dépôt privé demande une offre payante : sinon, rendre le dépôt public
+— il ne contient aucun secret — ou ignorer la préproduction.)
+
+### Production (Amen)
+Dans **Settings → Secrets and variables → Actions** :
+
+| Type | Nom | Valeur |
+| :-- | :-- | :-- |
+| Variable | `AMEN_DEPLOY` | `true` (active l'envoi) |
+| Variable | `AMEN_HOST` | serveur indiqué par Amen (ex. `lhcpXXXX.webapps.net`) |
+| Variable | `AMEN_REMOTE_DIR` | dossier racine du domaine (souvent `public_html`) |
+| Variable | `AMEN_PROTOCOL` | `sftp` (par défaut) ou `ftps` si l'accès SSH n'est pas activé chez Amen |
+| Secret | `AMEN_USER` | identifiant FTP/SFTP |
+| Secret | `AMEN_PASSWORD` | mot de passe FTP/SFTP |
+
+**Les identifiants ne vont jamais dans le dépôt**, seulement dans les secrets GitHub.
+De préférence un compte FTP dédié, limité au dossier du site.
+
+L'envoi ne se fait que si `check-externes` et `check-seo` passent. `--delete` retire les anciens
+fichiers (le site WordPress précédent n'est pas concerné : il était sur un autre domaine),
+sauf `.well-known/` et `cgi-bin/`. Penser à activer le certificat SSL (Let's Encrypt) chez Amen.
+
+`public/.htaccess` (testé sur Apache 2.4) : HTTPS forcé, redirection de `www.` vers le domaine nu,
+URL sans `.html` ni `/` final, vraie page 404, en-têtes de sécurité, cache longue durée pour `/_astro/`.
+
+## Transfert du dépôt à Sebastian (fin de projet)
+
+1. Settings → General → Transfer ownership → compte GitHub de Sebastian.
+2. Recréer les **secrets** `AMEN_USER` / `AMEN_PASSWORD` et vérifier les **variables** (elles suivent le
+   dépôt, mais les secrets doivent être vérifiés).
+3. Réinstaller l'application **Pages CMS** sur le compte de Sebastian et réinviter les éditeurs.
+4. Vérifier Settings → Pages (préproduction) et lancer le workflow à la main (Actions → Run workflow).
+
+## Charte graphique
+
+| Rôle | Couleur | Contraste sur blanc |
+| :-- | :-- | :-- |
+| Rouge (boutons, liens, filets) | `#B3262E` | 6,5:1 |
+| Rouge foncé (survol) | `#9E1F27` | 7,8:1 |
+| Encre (texte) | `#231F20` | 16:1 |
+| Texte secondaire | `#5E5654` | 7,2:1 |
+| Washi (fonds clairs) | `#FAF5F0` | — |
+
+Éléments récurrents : branche de **cerisier** (en-têtes de page, appel à l'action, pied de page),
+**soleil rouge** derrière les photos, **kanji** verticaux tracés en SVG.
 
 ## Polices
 
 | Police | Usage | Licence |
 | :-- | :-- | :-- |
-| Satoshi | texte | ITF Free Font License (fontshare.com) : usage commercial gratuit, citer Indian Type Foundry |
-| Bricolage Grotesque | titres `h1` à `h3` (variable `--font-display`) | SIL Open Font License 1.1 (Atelier Triay), copie dans `src/fonts/` |
-| Kenzo | disponible, non utilisée | « Free to use: Personal and Commercial » (Frank Hemmekam) |
+| Shippori Mincho (500, 700) | titres | SIL Open Font License 1.1 |
+| Zen Kaku Gothic New (400, 700) | texte | SIL Open Font License 1.1 |
 
-Pour changer la police des titres : remplacer les fichiers et les `@font-face` dans `global.css`,
-puis `--font-display`. Penser à mettre à jour les crédits dans `mentionslegales.astro`.
+Sous-ensembles latins hébergés dans `src/fonts/`. Les kanji ne dépendent d'aucune police
+(tracés extraits de Shippori Mincho, `src/data/kanji.json`).
 
 ## Images
 
-Les images de `src/images/` et `public/` sont des images d'exemple abstraites, générées
-pour ce modèle : aucun droit d'auteur, aucun crédit nécessaire. À remplacer pour chaque client.
+Les photos de l'ancien site étaient de faible définition et sans originaux. Elles ont été
+agrandies et nettoyées :
+- photos **sans visage** : Real-ESRGAN (agrandissement ×4 par réseau de neurones) ;
+- photos **avec visage** : EDSR + accentuation légère, plus fidèle (Real-ESRGAN « invente » des traits).
 
-## Composants (`src/components/`)
+Le résultat reste limité : de nouvelles photos (portrait, cabinet de Bristol, jardin de moxa)
+amélioreront nettement le site. Photos de Sandra Bullock exclues (droits).
 
-| Composant | Rôle | Utilisé dans |
-| :-- | :-- | :-- |
-| Head | `<head>` : SEO, Open Graph, JSON-LD, favicons, CSP | BaseLayout |
-| Header, Navigation, Footer, BackToTop | Structure commune | BaseLayout |
-| Hero | Titre h1 + texte + image, 1 ou 2 boutons (`lien2Label` : bouton en contour) | accueil, à propos, contact |
-| HeroLeft | Image à gauche + texte | accueil |
-| ImageBg | Section sur image de fond | accueil |
-| Galerie | Galerie avec agrandissement | accueil |
-| Avis | Témoignages | accueil |
-| QuestionsFrequentes | FAQ dépliable | accueil |
-| Action | Appel à l'action | toutes |
-| FilAriane | Fil d'Ariane | à propos, contact |
-| BlocTexte | Bloc de texte libre | à propos |
-| Zone | Carte de la zone d'intervention | contact |
-| Servicescards | Cartes cliquables (photo, titre, texte, lien d'action) | page `/composants` |
-| Actualites | Actualités (données dans `src/data/actualites.ts`, prêt pour Storyblok) | page `/composants` |
-| BlocTexteImage, TexteListe | Options `fond` (fond coloré) et `inverse` (image à gauche) | page `/composants` |
-| Cgv | Gabarit de page de CGV | `/cgv` |
-| Hero2, H1etTexte, Etapes, MembresEquipe, Presse, Slider, Nav, Logo | | page `/composants` |
-| Formulaire | Formulaire (inactif, voir en-tête) | aucune |
+## Conventions
 
-Données structurées des pages de service (fil d'Ariane, service, FAQ) : fonctions prêtes dans
-`src/utils/schema.ts`.
+Celles du modèle (voir `GUIDE-DU-CODE.md`, dont les exemples citent des composants du modèle
+retirés ici) : `--espace-section` / `--marge-page`, `<Image>` d'Astro, apparition au défilement
+en CSS (`data-apparition`), `.bouton-fonce` / `.bouton-clair`, liens externes en nouvel onglet
+avec `.sr-only`, icônes SVG en trait, aucune ressource externe.
 
-Liens internes : toujours `withBase('contact')` (de `src/utils/url.ts`), jamais `/contact`
-en dur, pour fonctionner avec ou sans préfixe GitHub Pages.
+**Formulations de santé** (ASA/CAP au Royaume-Uni, DGCCRF en France) : jamais « traite », « guérit »
+ni promesse de résultat ; toujours « en complément du suivi médical ». À respecter aussi dans
+les actualités et ateliers saisis dans Pages CMS.
 
-## Conventions communes à tous les sites
+## Avant chaque mise en ligne
 
-Les notions ci-dessous sont expliquées pas à pas dans [`GUIDE-DU-CODE.md`](GUIDE-DU-CODE.md).
+Automatique : `npm run check-externes` et `npm run check-seo` (bloquants dans le workflow).
 
-- **Espacements** : `--espace-section` (entre rubriques) et `--marge-page` (marges latérales,
-  contenu limité à 1150 px) dans `global.css`. Chaque rubrique : `padding: var(--espace-section) var(--marge-page);`
-  Fil d'Ariane, titres et boutons sont ainsi alignés sur la même verticale.
-- **Images** : composant `<Image>` d'Astro (`widths` + `sizes`), jamais `<img src={image.src}>`.
-- **Boutons** : `.bouton-fonce` (plein) et `.bouton-clair` (contour), marge en haut seulement.
-  Textes précis et variés selon la page (« Demander un devis de… »), pas de « En savoir plus » partout.
-- **Liens externes** (carte, réseaux) : nouvel onglet, `rel="noopener noreferrer"` et texte caché
-  « (nouvel onglet) » (classe `.sr-only`).
-- **Menu** : sans « Accueil » (le logo y ramène), intitulés courts possibles (`court` dans
-  `siteConfig.navigation`), seuil du hamburger à mesurer selon les liens (`Navigation.astro` et `Header.astro`).
-- **Pied de page** : grille alignée (logo + colonnes de même largeur).
-- **Icônes** : SVG en trait (`stroke="currentColor"`), pas d'emojis.
-
-
-## Avant chaque mise en ligne (liste de contrôle SEO)
-
-Automatique (après `npm run build`) :
-- [ ] `npm run check-externes` : aucune ressource externe, aucun script inline, aucun traceur.
-- [ ] `npm run check-seo` : canoniques et plan du site sur le vrai domaine, aucun localhost, pas de noindex
-      par erreur, un H1 par page, titres et descriptions uniques, images avec alt et dimensions,
-      données structurées dans leur balise et valides (JSON), Open Graph, HTTPS. Les « ⚠ » sont à relire.
-
-À la main, une fois le site en ligne :
-- [ ] Redirection `www.` activée dans `public/.htaccess` (si l'adresse du site commence par `https://www.`),
-      puis tester `http://domaine`, `http://www.domaine`, `https://domaine` : tout doit arriver sur l'adresse officielle.
-- [ ] Une adresse inexistante (`/nimporte-quoi`) affiche la page 404 avec un vrai code 404 (pas de « soft 404 »).
-- [ ] « Afficher le code source » sur 2 ou 3 pages : textes présents, canonique correcte.
-- [ ] Test des résultats enrichis de Google (search.google.com/test/rich-results) sur l'accueil et une page de service.
-- [ ] Aperçu de partage (Open Graph) : coller l'adresse dans une messagerie et vérifier titre, texte et image.
-- [ ] Search Console : propriété validée, plan du site envoyé (`/sitemap-index.xml`), pages clés inspectées
-      (canonique retenue par Google), données structurées sans erreur, puis Core Web Vitals après quelques semaines.
-- [ ] PageSpeed Insights sur l'accueil (mobile) : poids des images et Core Web Vitals.
+À la main, une fois en ligne :
+- [ ] `http://`, `http://www.`, `https://www.` arrivent sur `https://brousseacupuncture.com/`.
+- [ ] `/nimporte-quoi` et `/fr/nimporte-quoi` renvoient une vraie 404.
+- [ ] Test des résultats enrichis de Google sur l'accueil et `/babies-children`.
+- [ ] Search Console : propriété du domaine, envoi de `/sitemap-index.xml`, pages clés inspectées dans les deux langues.
+- [ ] PageSpeed Insights (mobile) sur l'accueil.

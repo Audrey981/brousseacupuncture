@@ -1,0 +1,27 @@
+# Périodes d'ouverture des cabinets. Les périodes terminées disparaissent du site automatiquement.
+periods:
+  - country: france
+    start: 2026-12-01
+    end: 2026-12-31
+    note_en: ""
+    note_fr: ""
+  - country: france
+    start: 2027-03-01
+    end: 2027-04-10
+    note_en: "New patients: first consultations at the start of the period."
+    note_fr: "Nouveaux patients : premières consultations en début de période."
+  - country: france
+    start: 2027-05-17
+    end: 2027-06-30
+    note_en: "New patients: first consultations at the start of the period."
+    note_fr: "Nouveaux patients : premières consultations en début de période."
+  - country: france
+    start: 2027-09-30
+    end: 2027-10-10
+    note_en: ""
+    note_fr: ""
+  - country: france
+    start: 2027-11-15
+    end: 2027-12-20
+    note_en: "New patients: first consultations at the start of the period."
+    note_fr: "Nouveaux patients : premières consultations en début de période."

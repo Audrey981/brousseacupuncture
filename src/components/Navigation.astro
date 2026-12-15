@@ -1,41 +1,40 @@
 ---
-import { withBase } from '../utils/url.ts';
-import { siteConfig } from '../config/site.ts';
-interface Lien {
-  label: string;
-  /** Intitulé raccourci pour le menu horizontal (sinon label) */
-  court?: string;
-  href: string;
-  external?: boolean;
-  accent?: boolean;
-}
+// Menu principal : sous-menu « Soins », pages principales, lien vers l'autre langue.
+// Menu replié (hamburger) sous 1180 px : seuil mesuré avec le logo et les intitulés anglais et français.
+import { lien, langues, locales, type Lang, type PageKey } from '../i18n/routes.ts';
+import { ui, nomsPages, pagesSoins, pagesMenu } from '../i18n/ui.ts';
 
-interface Props {
-  liens?: Lien[];
-}
-
-const {
-  // Sans « Accueil » (href vide) : le logo ramène déjà à l'accueil
-  liens = siteConfig.navigation
-    .filter((l) => l.href !== '')
-    .map((l) => ({ ...l, href: withBase(l.href) }))
-} = Astro.props;
+interface Props { lang: Lang; page?: PageKey }
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const autre = langues.find((l) => l !== lang)!;
+const lienAutreLangue = lien(page ?? 'home', autre);
+const soinActif = page ? pagesSoins.includes(page) : false;
+const courant = (p: PageKey) => (p === page ? 'page' : undefined);
 ---
 
-<nav class="nav" aria-label="Navigation principale">
+<nav class="nav" aria-label={t.mainNav}>
   <ul class="desktop-links">
-    {liens.map((lien) => (
-      <li>
-        <a
-          class={lien.accent ? "lien-accent" : undefined}
-          href={lien.href}
-          target={lien.external ? "_blank" : undefined}
-          rel={lien.external ? "noopener noreferrer" : undefined}
-        >
-          {lien.court ?? lien.label}
-        </a>
-      </li>
+    <li class="sous-menu">
+      <button class={`sous-menu-bouton${soinActif ? ' actif' : ''}`} type="button" aria-expanded="false" aria-controls="sous-menu-soins">
+        {t.treatments}
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul id="sous-menu-soins" class="sous-menu-liste" hidden>
+        {pagesSoins.map((p) => (
+          <li><a href={lien(p, lang)} aria-current={courant(p)}>{nomsPages[p][lang]}</a></li>
+        ))}
+      </ul>
+    </li>
+    {pagesMenu.map((p) => (
+      <li><a href={lien(p, lang)} aria-current={courant(p)}>{nomsPages[p][lang]}</a></li>
     ))}
+    <li>
+      <a class="langue" href={lienAutreLangue} hreflang={locales[autre].hreflang} lang={locales[autre].html}>
+        <span aria-hidden="true">{t.switchShort}</span>
+        <span class="sr-only">{t.switchTo}</span>
+      </a>
+    </li>
   </ul>
 
   <button
@@ -43,33 +42,35 @@ const {
     type="button"
     aria-expanded="false"
     aria-controls="mobile-menu-panel"
-    aria-label="Ouvrir le menu principal"
+    aria-label={t.openMenu}
   >
     <span></span>
     <span></span>
     <span></span>
   </button>
 
-  <ul id="mobile-menu-panel" class="mobile-panel" hidden>
-    {liens.map((lien) => (
+  <div id="mobile-menu-panel" class="mobile-panel" hidden>
+    <p class="mobile-titre">{t.treatments}</p>
+    <ul>
+      {pagesSoins.map((p) => (
+        <li><a href={lien(p, lang)} aria-current={courant(p)}>{nomsPages[p][lang]}</a></li>
+      ))}
+    </ul>
+    <ul class="mobile-principales">
+      <li><a href={lien('home', lang)} aria-current={courant('home')}>{nomsPages.home[lang]}</a></li>
+      {pagesMenu.map((p) => (
+        <li><a href={lien(p, lang)} aria-current={courant(p)}>{nomsPages[p][lang]}</a></li>
+      ))}
       <li>
-        <a
-          class={lien.accent ? "lien-accent" : undefined}
-          href={lien.href}
-          target={lien.external ? "_blank" : undefined}
-          rel={lien.external ? "noopener noreferrer" : undefined}
-        >
-          {lien.label}
-        </a>
+        <a class="langue-mobile" href={lienAutreLangue} hreflang={locales[autre].hreflang} lang={locales[autre].html}>{t.switchTo}</a>
       </li>
-    ))}
-  </ul>
+    </ul>
+  </div>
 </nav>
 
 <script>
   import "../scripts/menu.js";
 </script>
-
 
 <style>
 .nav {
@@ -78,64 +79,129 @@ const {
 }
 
 .desktop-links,
-.mobile-panel {
+.mobile-panel ul,
+.sous-menu-liste {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.desktop-links li,
-.mobile-panel li {
-  list-style: none;
-}
-
 .desktop-links {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.4rem;
   font-size: var(--text-sm);
 }
 
 .desktop-links a,
+.sous-menu-bouton,
 .mobile-panel a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-size: inherit;
   white-space: nowrap;
-  text-decoration: none;
   color: inherit;
 }
 
-.desktop-links a:hover,
-.desktop-links a:focus-visible,
-.mobile-panel a:hover,
-.mobile-panel a:focus-visible {
+.desktop-links > li > a,
+.sous-menu-bouton {
+  position: relative;
+}
+
+/* Trait rouge sous la page en cours et au survol */
+.desktop-links > li > a::after,
+.sous-menu-bouton::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 2px;
+  background: var(--color-marque);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.desktop-links > li > a:hover::after,
+.desktop-links > li > a:focus-visible::after,
+.desktop-links > li > a[aria-current="page"]::after,
+.sous-menu-bouton:hover::after,
+.sous-menu-bouton.actif::after {
+  transform: scaleX(1);
+}
+
+.sous-menu {
+  position: relative;
+}
+
+.sous-menu-bouton {
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sous-menu-bouton svg {
+  transition: transform 0.2s ease;
+}
+
+.sous-menu-bouton[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.sous-menu-liste {
+  position: absolute;
+  top: 100%;
+  left: -1rem;
+  z-index: 30;
+  min-width: 240px;
+  padding: 0.5rem 1rem;
+  background: var(--color-bg1);
+  border-top: 3px solid var(--color-marque);
+  box-shadow: var(--shadow-soft);
+}
+
+.sous-menu-liste:not([hidden]) {
+  display: block;
+}
+
+.sous-menu-liste a {
+  width: 100%;
+}
+
+.sous-menu-liste a:hover,
+.sous-menu-liste a:focus-visible,
+.sous-menu-liste a[aria-current="page"] {
   color: var(--color-text-titre);
 }
 
-/* Lien mis en avant (accent: true dans siteConfig.navigation), ex. une activité à part entière */
-.desktop-links a.lien-accent {
-  padding: 0 0.9rem;
-  border: 2px solid var(--color-marque);
+/* Lien de langue : pastille */
+.desktop-links a.langue {
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--color-marque);
   border-radius: 999px;
   color: var(--color-text-titre);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
-.desktop-links a.lien-accent:hover,
-.desktop-links a.lien-accent:focus-visible {
+.desktop-links a.langue::after {
+  display: none;
+}
+
+.desktop-links a.langue:hover,
+.desktop-links a.langue:focus-visible {
   background: var(--color-button);
-  border-color: var(--color-button);
   color: var(--color-button-text);
 }
 
-.mobile-panel a.lien-accent {
-  color: var(--color-text-titre);
-  font-weight: 600;
-}
-
-/* Desktop par défaut */
+/* Grand écran par défaut */
 .menu,
 .mobile-panel {
   display: none;
@@ -149,6 +215,7 @@ const {
   padding: 0;
   border: 0;
   background: transparent;
+  color: var(--color-text);
   border-radius: 0.5rem;
 }
 
@@ -163,33 +230,16 @@ const {
   transform-origin: center;
 }
 
-.menu span:nth-child(1) {
-  top: 14px;
-}
+.menu span:nth-child(1) { top: 14px; }
+.menu span:nth-child(2) { top: 21px; }
+.menu span:nth-child(3) { top: 28px; }
 
-.menu span:nth-child(2) {
-  top: 21px;
-}
+.menu[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-.menu span:nth-child(3) {
-  top: 28px;
-}
-
-.menu[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.menu[aria-expanded="true"] span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* Menu replié jusqu'à 900 px. Seuil à ajuster selon le nombre et la longueur des liens
-   (et le même dans Header.astro, pour le bouton « Appeler ») : mesurer la largeur où ils ne tiennent plus. */
-@media (max-width: 900px) {
+/* Même seuil dans Header.astro (bouton « Appeler ») */
+@media (max-width: 1180px) {
   .desktop-links {
     display: none;
   }
@@ -204,28 +254,50 @@ const {
     position: absolute;
     top: calc(100% + 0.75rem);
     right: 0;
-    min-width: 220px;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 0.85rem 0.9rem;
+    min-width: 260px;
+    max-height: calc(100svh - 120px);
+    overflow-y: auto;
+    padding: 1rem 1.2rem;
     background: var(--color-bg1);
     color: var(--color-text);
-    border: 1px solid color-mix(in oklch, var(--color-marque) 25%, transparent);
-    border-radius: 0.9rem;
-    box-shadow: 0 10px 20px rgba(60, 40, 10, 0.08);
-    z-index: 20;
+    border-top: 3px solid var(--color-marque);
+    box-shadow: var(--shadow-soft);
+    z-index: 40;
   }
 
   .mobile-panel:not([hidden]) {
-    display: flex;
+    display: block;
+  }
+
+  .mobile-titre {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-titre);
+  }
+
+  .mobile-principales {
+    margin-top: 0.75rem !important;
+    padding-top: 0.75rem !important;
+    border-top: 1px solid var(--color-trait);
   }
 
   .mobile-panel a {
     display: flex;
-    align-items: center;
-    padding: 0.35rem 0;
     font-size: var(--text-sm);
     line-height: 1.3;
+  }
+
+  .mobile-panel a[aria-current="page"] {
+    color: var(--color-text-titre);
+    font-weight: 700;
+  }
+
+  .langue-mobile {
+    color: var(--color-text-titre) !important;
+    font-weight: 700;
   }
 }
 </style>

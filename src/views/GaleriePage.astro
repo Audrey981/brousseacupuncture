@@ -1,0 +1,57 @@
+---
+// Page « Gallery » / « Galerie » : photos gérées par Sebastian dans Pages CMS
+// (src/content/settings/gallery.yml, images dans src/assets/uploads/).
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageEntete from '../components/PageEntete.astro';
+import Galerie from '../components/Galerie.astro';
+import Appel from '../components/Appel.astro';
+import type { Lang } from '../i18n/routes.ts';
+import { filAriane } from '../utils/schema.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const contenu = {
+  en: {
+    title: 'Photo Gallery: Japanese Acupuncture & Moxibustion | S. Brousse',
+    description: 'Photos of Japanese acupuncture with Sebastian Brousse: Shonishin instruments, moxibustion, mugwort from the moxa garden, training in Japan and the clinic.',
+    surtitre: 'Gallery',
+    h1: 'Photo gallery',
+    kanjiSens: 'Photography',
+    intro: [
+      'A look at the practice: the instruments of Japanese acupuncture, moxibustion, mugwort from the moxa garden, training in Japan and life at the clinic.',
+    ],
+  },
+  fr: {
+    title: 'Galerie photos : acupuncture japonaise et moxibustion | S. Brousse',
+    description: "Photos de l'acupuncture japonaise avec Sebastian Brousse : instruments du Shonishin, moxibustion, armoise du jardin de moxa, formation au Japon et cabinet.",
+    surtitre: 'Galerie',
+    h1: 'Galerie photos',
+    kanjiSens: 'Photographie',
+    intro: [
+      "Un aperçu de la pratique : les instruments de l'acupuncture japonaise, la moxibustion, l'armoise du jardin de moxa, la formation au Japon et la vie du cabinet.",
+    ],
+  },
+};
+
+const t = contenu[lang];
+const photos = (await getEntry('settings', 'gallery'))?.data.photos ?? [];
+const creations = photos.map((p) => ({
+  image: p.image,
+  imageAlt: lang === 'fr' && p.alt_fr ? p.alt_fr : p.alt_en,
+  imageWidth: p.image.width,
+  imageHeight: p.image.height,
+  legende: (lang === 'fr' && p.caption_fr ? p.caption_fr : p.caption_en) || undefined,
+}));
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang} page="gallery" schema={filAriane('gallery', lang)}>
+  <PageEntete lang={lang} page="gallery" titre={t.h1} surtitre={t.surtitre} kanji="写真" kanjiSens={t.kanjiSens}>
+    {t.intro.map((p) => <p>{p}</p>)}
+  </PageEntete>
+
+  <Galerie lang={lang} creations={creations} />
+
+  <Appel lang={lang} />
+</BaseLayout>

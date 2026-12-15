@@ -21,7 +21,13 @@ if (!existsSync(dist)) {
 if (!urlSite || /exemple\.fr/.test(urlSite)) avert('site.ts', `adresse du site encore générique (${urlSite}) : la renseigner avant la mise en ligne`);
 
 const attr = (balise, nom) => (balise.match(new RegExp(`\\s${nom}="([^"]*)"`, 'i')) || [])[1];
-const pages = readdirSync(dist).filter((f) => f.endsWith('.html'));
+// Toutes les pages, sous-dossiers compris (ex. fr/contact.html pour un site multilingue)
+const pages = readdirSync(dist, { recursive: true })
+  .map(String)
+  .filter((f) => f.endsWith('.html'))
+  .sort();
+// Versions linguistiques déclarées par chaque page : canonique → { hreflang: url }
+const alternates = new Map();
 const titres = new Map();
 const descriptions = new Map();
 
@@ -38,6 +44,15 @@ for (const page of pages) {
   if (!noindex) {
     if (!canon) err(page, 'balise canonique absente');
     else if (urlSite && !canon.startsWith(urlSite)) err(page, `canonique hors du domaine (${canon})`);
+  }
+
+  // Site multilingue : balises hreflang (si la page en déclare)
+  const liensLangue = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+  if (liensLangue.length && !noindex && canon) {
+    const versions = Object.fromEntries(liensLangue.map((m) => [m[1], m[2]]));
+    if (!Object.values(versions).includes(canon)) err(page, 'hreflang : la page ne se déclare pas elle-même parmi ses versions');
+    if (!versions['x-default']) err(page, 'hreflang : version x-default absente');
+    alternates.set(canon, versions);
   }
 
   // Balises et contenu
@@ -83,6 +98,16 @@ for (const page of pages) {
   }
 }
 
+// hreflang réciproques : chaque version déclarée existe et renvoie vers la page
+for (const [canon, versions] of alternates) {
+  for (const [langue, url] of Object.entries(versions)) {
+    if (langue === 'x-default') continue;
+    const autre = alternates.get(url);
+    if (!autre) err(canon, `hreflang « ${langue} » vers une page sans hreflang ou inexistante : ${url}`);
+    else if (!Object.values(autre).includes(canon)) err(canon, `hreflang non réciproque avec ${url}`);
+  }
+}
+
 for (const [t, p] of titres) if (p.length > 1) err(p.join(', '), `même <title> : « ${t} »`);
 for (const [d, p] of descriptions) if (p.length > 1) err(p.join(', '), 'même meta description');
 
@@ -114,4 +139,4 @@ if (erreurs.length) {
   erreurs.forEach((e) => console.error(`  ✗ ${e}`));
   process.exit(1);
 }
-console.log(`\n✓ ${pages.length} pages vérifiées : canoniques et plan du site sur ${urlSite}, un H1 par page, titres et descriptions uniques, images avec alt et dimensions, données structurées et Open Graph valides, aucun localhost.`);
+console.log(`\n✓ ${pages.length} pages vérifiées${alternates.size ? ` (dont ${alternates.size} avec hreflang réciproques)` : ''} : canoniques et plan du site sur ${urlSite}, un H1 par page, titres et descriptions uniques, images avec alt et dimensions, données structurées et Open Graph valides, aucun localhost.`);

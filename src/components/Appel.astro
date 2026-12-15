@@ -1,0 +1,109 @@
+---
+// Appel à l'action de fin de page : l'illustration du cerisier et du soleil,
+// puis les trois façons de joindre Sebastian (téléphone, WhatsApp, e-mail).
+import { Image } from 'astro:assets';
+import sakura from '../images/sakura-complet.png';
+import { siteConfig } from '../config/site.ts';
+import { lien, type Lang } from '../i18n/routes.ts';
+import { ui } from '../i18n/ui.ts';
+
+interface Props {
+  lang: Lang;
+  titre?: string;
+  texte?: string;
+}
+
+const textes = {
+  en: {
+    titre: 'Would you like to book a session?',
+    texte: 'Send a text or WhatsApp message, or an email: Sebastian will reply with available times in Brittany or in Bristol.',
+    sms: 'Send a text',
+    smsBody: 'Hello, I would like to book a session.',
+    whatsapp: 'WhatsApp',
+    email: 'Send an email',
+    clinics: 'Clinic dates and fees',
+  },
+  fr: {
+    titre: 'Vous souhaitez prendre rendez-vous ?',
+    texte: 'Envoyez un SMS, un message WhatsApp ou un e-mail : Sebastian vous répondra avec les créneaux disponibles en Bretagne ou à Bristol.',
+    sms: 'Envoyer un SMS',
+    smsBody: 'Bonjour, je souhaite prendre rendez-vous.',
+    whatsapp: 'WhatsApp',
+    email: 'Écrire un e-mail',
+    clinics: 'Calendrier et tarifs',
+  },
+};
+
+const { lang } = Astro.props;
+const t = textes[lang];
+const { titre = t.titre, texte = t.texte } = Astro.props;
+---
+
+<section class="appel-section">
+  <Image class="appel-sakura" src={sakura} alt="" widths={[500, 900, 1300]} sizes="(max-width: 700px) 95vw, 640px" />
+  <div class="appel-contenu" data-apparition>
+    <h2>{titre}</h2>
+    <p>{texte}</p>
+    <div class="appel-boutons">
+      <a class="bouton-fonce" href={`sms:${siteConfig.telephone}?&body=${encodeURIComponent(t.smsBody)}`}>{t.sms}</a>
+      <a class="bouton-clair" href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer">{t.whatsapp}<span class="sr-only"> {ui[lang].newTab}</span></a>
+      <a class="bouton-clair" href={`mailto:${siteConfig.email}`}>{t.email}</a>
+    </div>
+    <p class="appel-numero"><a href={`tel:${siteConfig.telephone}`}>{siteConfig.telephoneAffiche}</a> · <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
+    <p class="appel-lien"><a href={lien('contact', lang)}>{t.clinics}</a></p>
+  </div>
+</section>
+
+<style>
+.appel-section {
+  padding: var(--espace-section) var(--marge-page);
+  background: var(--color-bg1);
+  text-align: center;
+}
+
+.appel-sakura {
+  width: min(640px, 95%);
+  height: auto;
+  margin: 0 auto 1.5rem;
+}
+
+.appel-contenu {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.appel-contenu p {
+  text-align: center;
+}
+
+.appel-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.appel-boutons a {
+  margin: 0;
+}
+
+.appel-numero {
+  margin: 1.25rem 0 0;
+  font-size: var(--text-sm);
+}
+
+.appel-numero a:hover {
+  color: var(--color-text-titre);
+  text-decoration: underline;
+}
+
+.appel-lien {
+  margin: 0.75rem 0 0;
+}
+
+.appel-lien a {
+  color: var(--color-text-titre);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+</style>

@@ -4,37 +4,40 @@
   --espace-section: clamp(2.5rem, 6vw, 4.5rem);
   --marge-page: max(5%, calc((100% - 1150px) / 2));
 
-  /* Charte du site. Vérifier le contraste des titres et des boutons sur fond blanc
-     (4,5:1 minimum) : prendre une version plus foncée de la couleur de marque si besoin. */
-  --color-marque: #4f7894;           /* liserés, accents */
+  /* Charte : blanc, rouge vermillon japonais, encre sumi.
+     Contrastes vérifiés (WCAG AA, 4,5:1 minimum pour le texte) :
+     rouge #B3262E sur blanc 6,5:1 / sur washi 6:1 ; rouge foncé #9E1F27 sur blanc 7,8:1 ;
+     encre #231F20 sur blanc 16,3:1 ; texte blanc sur bouton rouge 6,5:1. */
+  --color-marque: #B3262E;           /* liserés, accents, soleil */
+  --color-marque-pale: #FBEDEC;      /* fond rosé très clair (bandeau, cartes) */
   --color-bg1: #ffffff;
-  --color-bg2: #d8edf6;              /* fonds alternés des rubriques, pied de page */
-  --color-text: #111111;
-  --color-text-titre: #4f7894;
+  --color-bg2: #FAF5F0;              /* « washi » : fonds alternés des rubriques, pied de page */
+  --color-text: #231F20;             /* encre sumi */
+  --color-text-doux: #5E5654;        /* texte secondaire (7:1 sur blanc) */
+  --color-text-titre: #9E1F27;
   --color-text-inverse: #ffffff;
-  --color-button: #b5921b;
-  --color-button-text: var(--color-text); /* texte sur les boutons pleins */
+  --color-button: #B3262E;
+  --color-button-text: #ffffff;
+  --color-trait: #E8DCD3;            /* filets fins */
 
-  /* Texte : Satoshi (ITF Free Font License, fontshare.com).
-     Titres : Bricolage Grotesque (SIL Open Font License, voir src/fonts/BricolageGrotesque-OFL.txt). */
-  --font-body: 'Satoshi', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque', 'Satoshi', system-ui, sans-serif;
+  /* Titres : Shippori Mincho (mincho japonais, SIL Open Font License).
+     Texte : Zen Kaku Gothic New (SIL Open Font License). Licences dans src/fonts/. */
+  --font-body: 'Zen Kaku Gothic New', system-ui, sans-serif;
+  --font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', Georgia, serif;
 
   /* Alias utilisés par certains composants */
   --color-blanc-lin: var(--color-bg1);
   --color-gris-fonce: var(--color-text);
   --bg-marble: var(--color-bg2);
 
-  
-  --text-sm: clamp(1rem, 0.15vw + 0.98rem, 1.0625rem);      /* 16px → 17px */
-  --text-base: clamp(1.25rem, 0.2vw + 1.2rem, 1.375rem);    /* 20px → 22px */
-  --text-lg: clamp(1.375rem, 0.5vw + 1.28rem, 1.625rem);    /* 22px → 26px */
-  --text-xl: clamp(1.75rem, 1.4vw + 1.45rem, 2.6rem);       /* 28px → 41.6px */
-  --text-2xl: clamp(2.25rem, 2.4vw + 1.6rem, 3.5rem);       /* 36px → 56px */
+  --text-sm: clamp(0.95rem, 0.15vw + 0.93rem, 1rem);         /* 15px → 16px */
+  --text-base: clamp(1.0625rem, 0.2vw + 1.02rem, 1.1875rem); /* 17px → 19px */
+  --text-lg: clamp(1.3rem, 0.5vw + 1.2rem, 1.55rem);         /* 21px → 25px */
+  --text-xl: clamp(1.7rem, 1.4vw + 1.4rem, 2.4rem);          /* 27px → 38px */
+  --text-2xl: clamp(2.1rem, 2.4vw + 1.5rem, 3.25rem);        /* 34px → 52px */
 
-
-  --line-body: 1.65;
-  --line-heading: 1.15;
+  --line-body: 1.75;
+  --line-heading: 1.25;
 
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -45,54 +48,44 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
 
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-md: 4px;
+  --radius-lg: 2px;
 
-  --shadow-soft: 0 4px 10px oklch(0 0 0 / 0.15);
-
-  --cursor-dot-size: 14px;
-  --cursor-dot-color: var(--color-text-titre);
-  --cursor-dot-color-hover: color-mix(in oklch, var(--color-text-titre) 82%, white);
-  --cursor-dot-shadow: 0 0 0 1px color-mix(in oklch, var(--color-text-titre) 18%, transparent);
+  --shadow-soft: 0 6px 18px oklch(0.3 0.05 20 / 0.12);
 }
 
-/* Polices servies par le site lui-même (aucun appel à un service tiers). */
+/* Polices servies par le site lui-même (aucun appel à un service tiers).
+   Jeu « latin » (accents français compris). */
 @font-face {
-  font-family: 'Satoshi';
-  src: url('../fonts/Satoshi.woff2') format('woff2');
+  font-family: 'Zen Kaku Gothic New';
+  src: url('../fonts/ZenKakuGothicNew-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
-/* Kenzo (Frank Hemmekam, usage personnel et commercial gratuit) : disponible, non utilisée.
-   Pour l'utiliser : font-family: 'Kenzo'; */
 @font-face {
-  font-family: 'Kenzo';
-  src: url('../fonts/Kenzo.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Zen Kaku Gothic New';
+  src: url('../fonts/ZenKakuGothicNew-700.woff2') format('woff2');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
-/* Bricolage Grotesque (police variable, graisses 200 à 800) : titres.
-   Jeu « latin » pour le français ; « latin-ext » chargé seulement si un caractère l'exige. */
 @font-face {
-  font-family: 'Bricolage Grotesque';
-  src: url('../fonts/BricolageGrotesque-latin.woff2') format('woff2-variations');
-  font-weight: 200 800;
+  font-family: 'Shippori Mincho';
+  src: url('../fonts/ShipporiMincho-500.woff2') format('woff2');
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Bricolage Grotesque';
-  src: url('../fonts/BricolageGrotesque-latin-ext.woff2') format('woff2-variations');
-  font-weight: 200 800;
+  font-family: 'Shippori Mincho';
+  src: url('../fonts/ShipporiMincho-700.woff2') format('woff2');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 *,
@@ -150,7 +143,7 @@ h1 {
   font-family: var(--font-display);
   color: var(--color-text-titre);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
   margin-bottom: 0.45em;
   font-size: var(--text-2xl);
 }
@@ -158,15 +151,15 @@ h1 {
 h2 {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   margin-bottom: 0.6em;
 }
 
 h3 {
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 0.5em;
 }
 
@@ -180,7 +173,7 @@ li {
 }
 
 strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 a {
@@ -322,52 +315,9 @@ select:focus-visible {
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: none !important;
-  }
-
-  .cursor-dot {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: var(--cursor-dot-size);
-    height: var(--cursor-dot-size);
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0;
-    background: var(--cursor-dot-color);
-    border-radius: 63% 37% 54% 46% / 46% 61% 39% 54%;
-    transform: translate(-50%, -50%);
-    transition:
-      opacity 0.2s ease,
-      transform 0.12s ease,
-      background-color 0.2s ease;
-    box-shadow: var(--cursor-dot-shadow);
-  }
-
-  .cursor-dot.is-visible {
-    opacity: 1;
-  }
-
-  .cursor-dot.is-hover {
-    transform: translate(-50%, -50%) scale(1.35);
-    background: var(--cursor-dot-color-hover);
-  }
-
-  .cursor-dot.is-pressed {
-    transform: translate(-50%, -50%) scale(0.92);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .cursor-dot {
-    display: none !important;
   }
 
   *,
@@ -398,4 +348,97 @@ select:focus-visible {
       animation-range: cover 0% cover 25%;
     }
   }
+}
+
+/* ── Éléments japonisants communs ── */
+
+/* Liens dans le texte courant : rouge souligné */
+.texte a:not([class]),
+.prose a:not([class]) {
+  color: var(--color-text-titre);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.texte a:not([class]):hover,
+.prose a:not([class]):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Surtitre : petite capitale espacée, précédée d'un trait rouge */
+.surtitre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-titre);
+}
+
+.surtitre::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: var(--color-marque);
+}
+
+/* Rubrique de texte simple, largeur de lecture confortable */
+.prose {
+  max-width: 70ch;
+}
+
+.prose h2 {
+  margin-top: 2.5rem;
+}
+
+.prose ul {
+  padding-left: 1.2rem;
+}
+
+.prose li::marker {
+  color: var(--color-marque);
+}
+
+/* Petit soleil rouge (hinomaru) devant les listes à puces japonisantes */
+.liste-soleil {
+  list-style: none;
+  padding: 0;
+}
+
+.liste-soleil li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.liste-soleil li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-marque);
+}
+
+/* Encadré de précaution (soins médicaux, grossesse) */
+.encadre {
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--color-marque);
+  background: var(--color-bg2);
+}
+
+.encadre p:last-child {
+  margin-bottom: 0;
+}
+
+/* Pas de césure dans les introductions en grand corps */
+.hero-intro p,
+.entete-intro p:first-child {
+  hyphens: manual;
 }

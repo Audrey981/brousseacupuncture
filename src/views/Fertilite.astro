@@ -1,0 +1,138 @@
+---
+// Page « Fertility & pregnancy » / « Fertilité & grossesse »
+// Formulations prudentes : aucune promesse de résultat (règles de l'ASA au Royaume-Uni,
+// pratiques commerciales trompeuses en France). Toujours en complément du suivi médical.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageEntete from '../components/PageEntete.astro';
+import Section from '../components/Section.astro';
+import CartesSoins from '../components/CartesSoins.astro';
+import Faq from '../components/Faq.astro';
+import Appel from '../components/Appel.astro';
+import { lien, type Lang } from '../i18n/routes.ts';
+import { cartesSoins } from '../i18n/soins.ts';
+import { filAriane, service, faqPage } from '../utils/schema.ts';
+
+import imageGrossesse from '../images/photos/grossesse-1.jpg';
+import imageGrossesse2 from '../images/photos/grossesse-2.jpg';
+import imageAiguille from '../images/photos/aiguille-tube.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const contenu = {
+  en: {
+    title: 'Acupuncture for Fertility & Pregnancy | Sebastian Brousse',
+    description: 'Gentle Japanese acupuncture while trying to conceive, during pregnancy and after the birth, alongside your medical care. In Bristol and in Brittany.',
+    surtitre: 'Fertility · Pregnancy · After the birth',
+    h1: 'Acupuncture for fertility and pregnancy',
+    kanjiSens: 'Life',
+    intro: [
+      'From the wish for a child to the first months with a baby, Japanese acupuncture offers a calm, attentive space to look after yourself.',
+      'Treatments are very gentle and adapted at every stage, always alongside the care of your doctor, fertility clinic or midwife.',
+    ],
+    rdv: 'Book a first consultation',
+    imageAlt: 'A pregnant woman standing by a bright window, her hands on her belly',
+    conceptionTitre: 'While trying to conceive',
+    conception: [
+      'Trying for a baby can be a long and emotional time. Many women and couples choose acupuncture to take time for themselves during this period, whether they are trying naturally or going through fertility treatment such as IVF.',
+      'Sebastian starts with a traditional assessment of your general health, cycle, sleep, digestion and energy, then treats with fine needles, non-insertive techniques and moxa, according to what suits you. When you are having medical fertility treatment, sessions are planned around your clinic\'s calendar.',
+    ],
+    grossesseTitre: 'During pregnancy',
+    grossesse: [
+      'The gentleness of Japanese acupuncture is well suited to pregnancy. Sebastian adapts the points and techniques to each trimester, and some points are avoided altogether.',
+      'Some women come throughout their pregnancy to rest and look after their wellbeing; others come at a particular moment, for example in the last weeks to prepare for the birth. Moxibustion is sometimes requested in late pregnancy, for instance when a baby is lying breech: this is only ever done with the agreement of your midwife or obstetrician.',
+    ],
+    grossesse2Alt: 'A pregnant woman in a white T-shirt sitting calmly, her hands on her belly',
+    apresTitre: 'After the birth',
+    apres: [
+      'The weeks after the birth ask a lot of a new mother. Treatment can be a moment of rest and recovery, and your baby is welcome to come too.',
+      'From the first weeks, babies can also receive <a href="{enfants}">Shonishin</a>, the gentle Japanese paediatric acupuncture that uses no needles.',
+    ],
+    aiguilleAlt: 'A very fine acupuncture needle guided by a tube, held just above the skin',
+    precaution: 'Acupuncture does not replace medical care during fertility treatment, pregnancy or after the birth. Please keep your doctor, fertility clinic or midwife informed, and contact them straight away about any worrying symptom.',
+    faqTitre: 'Frequently asked questions',
+    faq: [
+      { question: 'Is acupuncture safe during pregnancy?', reponse: 'Acupuncture given by a qualified practitioner is generally considered safe during pregnancy. Sebastian adapts points and techniques to each stage of pregnancy and avoids those that are not appropriate. Please tell him about your pregnancy and any medical follow-up.' },
+      { question: 'Can I have acupuncture during IVF?', reponse: 'Yes, acupuncture can be given alongside fertility treatment such as IVF, in agreement with your clinic. Sessions are planned around the stages of your treatment.' },
+      { question: 'When should I start?', reponse: 'Whenever you feel ready. Some people come months before trying to conceive, others during pregnancy or after the birth. Because Sebastian works in each country for set periods, it helps to get in touch early so that sessions can be planned.' },
+      { question: 'Can my baby come to the session?', reponse: 'Yes. Babies are welcome, and they can also be treated with Shonishin from the first weeks of life.' },
+    ],
+    autresTitre: 'Other treatments',
+  },
+  fr: {
+    title: 'Acupuncture, fertilité et grossesse | Sebastian Brousse',
+    description: "Acupuncture japonaise douce pendant le projet de grossesse, la grossesse et après la naissance, en complément du suivi médical. Près de Redon et à Bristol.",
+    surtitre: 'Fertilité · Grossesse · Après la naissance',
+    h1: 'Acupuncture, fertilité et grossesse',
+    kanjiSens: 'La vie',
+    intro: [
+      "Du désir d'enfant aux premiers mois avec bébé, l'acupuncture japonaise offre un espace calme et attentif pour prendre soin de soi.",
+      "Les soins sont très doux et adaptés à chaque étape, toujours en complément du suivi par votre médecin, votre centre de PMA ou votre sage-femme.",
+    ],
+    rdv: 'Prendre un premier rendez-vous',
+    imageAlt: 'Une femme enceinte debout près d\'une fenêtre lumineuse, les mains sur le ventre',
+    conceptionTitre: 'Pendant le projet de grossesse',
+    conception: [
+      "Le désir d'enfant peut être une période longue et chargée d'émotions. Beaucoup de femmes et de couples choisissent l'acupuncture pour prendre du temps pour eux pendant cette période, que la conception soit naturelle ou accompagnée d'un parcours de PMA (FIV, insémination).",
+      "Sebastian commence par un bilan traditionnel de votre santé générale, de votre cycle, de votre sommeil, de votre digestion et de votre énergie, puis soigne avec des aiguilles fines, des techniques sans piqûre et la moxa, selon ce qui vous convient. En cas de parcours de PMA, les séances sont organisées en fonction du calendrier de votre centre.",
+    ],
+    grossesseTitre: 'Pendant la grossesse',
+    grossesse: [
+      "La douceur de l'acupuncture japonaise convient bien à la grossesse. Sebastian adapte les points et les techniques à chaque trimestre, et certains points sont évités.",
+      "Certaines femmes viennent tout au long de leur grossesse pour se reposer et prendre soin d'elles ; d'autres viennent à un moment précis, par exemple dans les dernières semaines pour se préparer à l'accouchement. La moxibustion est parfois demandée en fin de grossesse, par exemple lorsque le bébé se présente par le siège : elle n'est alors pratiquée qu'avec l'accord de votre sage-femme ou de votre obstétricien.",
+    ],
+    grossesse2Alt: 'Une femme enceinte en t-shirt blanc, assise calmement, les mains sur le ventre',
+    apresTitre: 'Après la naissance',
+    apres: [
+      "Les semaines qui suivent la naissance demandent beaucoup à une jeune maman. Le soin peut être un moment de repos et de récupération, et votre bébé est le bienvenu.",
+      "Dès les premières semaines, les bébés peuvent aussi recevoir du <a href=\"{enfants}\">Shonishin</a>, l'acupuncture pédiatrique japonaise douce, sans aiguille.",
+    ],
+    aiguilleAlt: "Une aiguille d'acupuncture très fine guidée par un tube, juste au-dessus de la peau",
+    precaution: "L'acupuncture ne remplace pas le suivi médical pendant un parcours de PMA, la grossesse ou après la naissance. Tenez votre médecin, votre centre de PMA ou votre sage-femme informés, et contactez-les sans attendre en cas de symptôme inquiétant.",
+    faqTitre: 'Questions fréquentes',
+    faq: [
+      { question: "L'acupuncture est-elle sans danger pendant la grossesse ?", reponse: "Pratiquée par un acupuncteur qualifié, l'acupuncture est généralement considérée comme sûre pendant la grossesse. Sebastian adapte les points et les techniques à chaque étape et évite ceux qui ne conviennent pas. Parlez-lui de votre grossesse et de votre suivi médical." },
+      { question: "Peut-on faire de l'acupuncture pendant une FIV ?", reponse: "Oui, l'acupuncture peut accompagner un parcours de PMA comme une FIV, en accord avec votre centre. Les séances sont organisées en fonction des étapes de votre traitement." },
+      { question: 'Quand commencer ?', reponse: "Quand vous vous sentez prête. Certaines personnes viennent plusieurs mois avant le projet de grossesse, d'autres pendant la grossesse ou après la naissance. Comme Sebastian consulte en France à certaines périodes de l'année, mieux vaut le contacter tôt pour organiser les séances." },
+      { question: 'Mon bébé peut-il venir à la séance ?', reponse: "Oui. Les bébés sont les bienvenus, et ils peuvent aussi recevoir du Shonishin dès les premières semaines de vie." },
+    ],
+    autresTitre: 'Les autres soins',
+  },
+};
+
+const t = contenu[lang];
+const liens = (html: string) => html.replace('{enfants}', lien('children', lang));
+const schema = [filAriane('fertility', lang), service('fertility', lang, t.description), faqPage('fertility', lang, t.faq)];
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang} page="fertility" schema={schema}>
+  <PageEntete lang={lang} page="fertility" titre={t.h1} surtitre={t.surtitre} kanji="命" kanjiSens={t.kanjiSens} image={imageGrossesse} imageAlt={t.imageAlt} cadrage="40% center">
+    {t.intro.map((p) => <p>{p}</p>)}
+    <a slot="boutons" class="bouton-fonce" href={lien('contact', lang)}>{t.rdv}</a>
+  </PageEntete>
+
+  <Section titre={t.conceptionTitre} fond>
+    {t.conception.map((p) => <p>{p}</p>)}
+  </Section>
+
+  <Section titre={t.grossesseTitre} image={imageGrossesse2} imageAlt={t.grossesse2Alt}>
+    {t.grossesse.map((p) => <p>{p}</p>)}
+  </Section>
+
+  <Section titre={t.apresTitre} image={imageAiguille} imageAlt={t.aiguilleAlt} inverse fond format="1 / 1">
+    {t.apres.map((p) => <p set:html={liens(p)} />)}
+    <div class="encadre encadre-blanc"><p>{t.precaution}</p></div>
+  </Section>
+
+  <Faq titre={t.faqTitre} questions={t.faq} fond={false} />
+
+  <CartesSoins lang={lang} titre={t.autresTitre} cartes={cartesSoins[lang]} exclure="fertility" />
+
+  <Appel lang={lang} />
+</BaseLayout>
+
+<style>
+  .encadre-blanc {
+    background: var(--color-bg1);
+  }
+</style>

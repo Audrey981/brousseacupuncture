@@ -1,92 +1,58 @@
 ---
+// Page 404 bilingue (une seule page d'erreur pour tout le site)
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
-import { withBase } from '../utils/url.ts';
-import { siteConfig } from '../config/site.ts';
-import logoIcone from '../images/logo.svg';
-
-// Raccourcis pour retrouver son chemin : les pages principales du menu, sauf l'accueil
-const raccourcis = siteConfig.navigation.filter((l) => l.href !== '');
+import Kanji from '../components/Kanji.astro';
+import { lien } from '../i18n/routes.ts';
+import { nomsPages, pagesSoins } from '../i18n/ui.ts';
 ---
 
 <BaseLayout
-  title="Page introuvable"
-  description="Cette page n'existe pas ou n'est plus disponible."
+  title="Page not found · Page introuvable | Sebastian Brousse"
+  description="This page does not exist or is no longer available. Cette page n'existe pas ou n'est plus disponible."
+  lang="en"
   noindex
 >
   <section class="erreur-404">
-    <div class="contenu">
-      <Image src={logoIcone} alt="" height={120} class="logo-404" loading="eager" />
-
-      <p class="surtitre">Erreur 404</p>
-      <h1>Cette page est introuvable</h1>
-
-      <p class="intro">
-        La page que vous cherchez n'existe pas ou n'est plus disponible.
-        Revenez à l'accueil, ou choisissez directement ce qui vous intéresse.
-      </p>
-
-      <div class="boutons">
-        <a href={withBase('')} class="bouton-fonce">Retourner à l'accueil</a>
-        {siteConfig.telephone && (
-          <a href={`tel:${siteConfig.telephone}`} class="bouton-clair">Appeler le {siteConfig.telephoneAffiche}</a>
-        )}
-      </div>
-
-      <nav aria-label="Pages principales">
-        <ul class="raccourcis">
-          {raccourcis.map((lien) => (
-            <li><a href={withBase(lien.href)}>{lien.label}</a></li>
-          ))}
-        </ul>
-      </nav>
+    <Kanji texte="道" taille="5rem" class="kanji-404" />
+    <p class="surtitre">404</p>
+    <h1>Page not found</h1>
+    <p>This page does not exist or is no longer available.</p>
+    <p lang="fr-FR" class="fr">Cette page n'existe pas ou n'est plus disponible.</p>
+    <div class="boutons">
+      <a href={lien('home', 'en')} class="bouton-fonce">Home page</a>
+      <a href={lien('home', 'fr')} class="bouton-clair" lang="fr-FR" hreflang="fr">Accueil en français</a>
     </div>
+    <nav aria-label="Main pages">
+      <ul class="raccourcis">
+        {[...pagesSoins, 'contact' as const].map((p) => (
+          <li><a href={lien(p, 'en')}>{nomsPages[p].en}</a></li>
+        ))}
+      </ul>
+    </nav>
   </section>
 </BaseLayout>
 
 <style>
   .erreur-404 {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    min-height: 65vh;
-    padding: clamp(3rem, 8vw, 5rem) 5%;
-    background: var(--color-bg1);
-    color: var(--color-text);
+    padding: clamp(3rem, 8vw, 5rem) var(--marge-page);
     text-align: center;
   }
 
-  .contenu {
-    width: min(100%, 720px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .logo-404 {
-    width: 120px;
-    height: auto;
+  .erreur-404 :global(.kanji-404) {
+    color: var(--color-marque);
     margin-bottom: 1.5rem;
   }
 
-  .surtitre {
-    margin: 0 0 0.5rem;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-text-titre);
+  .erreur-404 p {
+    text-align: center;
+    margin-bottom: 0.5rem;
   }
 
-  h1 {
-    margin: 0 0 1.25rem;
-    max-width: none;
-  }
-
-  .intro {
-    max-width: 34rem;
-    margin: 0 0 1.5rem;
-    line-height: 1.7;
+  .fr {
+    color: var(--color-text-doux);
   }
 
   .boutons {
@@ -94,7 +60,7 @@ const raccourcis = siteConfig.navigation.filter((l) => l.href !== '');
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
-    margin-bottom: 2rem;
+    margin: 1rem 0 2rem;
   }
 
   .boutons a {
@@ -108,7 +74,7 @@ const raccourcis = siteConfig.navigation.filter((l) => l.href !== '');
     gap: 0.5rem 1.5rem;
     margin: 0;
     padding: 1.5rem 0 0;
-    border-top: 1px solid var(--color-bg2);
+    border-top: 1px solid var(--color-trait);
     list-style: none;
   }
 
@@ -119,10 +85,5 @@ const raccourcis = siteConfig.navigation.filter((l) => l.href !== '');
     color: var(--color-text-titre);
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  .raccourcis a:hover,
-  .raccourcis a:focus-visible {
-    text-decoration-thickness: 2px;
   }
 </style>

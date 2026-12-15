@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { ui } from '../i18n/ui.ts';
+import type { Lang } from '../i18n/routes.ts';
 
 interface Creation {
   image: ImageMetadata;
@@ -11,13 +13,15 @@ interface Creation {
 }
 
 interface Props {
+  lang: Lang;
   titre?: string;
   intro?: string;
   creations?: Creation[];
 }
 
 const {
-  titre = "Réalisations",
+  lang,
+  titre,
   intro,
   creations = []
 } = Astro.props;
@@ -26,14 +30,17 @@ const {
 // la dernière ligne incomplète est centrée.
 const n = creations.length;
 const colonnes = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
+const t = ui[lang];
 ---
 
 <section class="galerie-section">
   <div class="galerie-contenu">
-    <div class="galerie-header" data-apparition>
-      <h2>{titre}</h2>
-      {intro && <p>{intro}</p>}
-    </div>
+    {(titre || intro) && (
+      <div class="galerie-header" data-apparition>
+        {titre && <h2>{titre}</h2>}
+        {intro && <p>{intro}</p>}
+      </div>
+    )}
 
     <div class="galerie-grille" style={`--colonnes-max: ${colonnes}`}>
       {creations.map((creation, index) => (
@@ -44,7 +51,7 @@ const colonnes = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3
             data-index={index}
             data-image={creation.image.src}
             data-alt={creation.imageAlt}
-            aria-label={`Agrandir l’image : ${creation.imageAlt}`}
+            aria-label={`${t.enlarge} ${creation.imageAlt}`}
           >
             <Image
               src={creation.image}
@@ -68,24 +75,24 @@ const colonnes = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3
   aria-modal="true"
   aria-labelledby="lightbox-title"
 >
-  <h3 id="lightbox-title" class="sr-only">Image agrandie</h3>
+  <h2 id="lightbox-title" class="sr-only">{t.enlarged}</h2>
 
   <div class="lightbox-topbar">
     <div class="lightbox-counter" id="lightbox-counter" aria-live="polite"></div>
-    <button class="lightbox-close" id="lightbox-close" aria-label="Fermer" type="button">&#x2715;</button>
+    <button class="lightbox-close" id="lightbox-close" aria-label={t.close} type="button">&#x2715;</button>
   </div>
 
-  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Image précédente">
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label={t.prev}>
     &#8592;
   </button>
 
   <img id="lightbox-img" src="" alt="" />
 
-  <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Image suivante">
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label={t.next}>
     &#8594;
   </button>
 
-  <span class="lightbox-hint">Balayage, flèches clavier ou boutons pour naviguer</span>
+  <span class="lightbox-hint">{t.swipeHint}</span>
 </div>
 
 <script>
@@ -282,7 +289,7 @@ const colonnes = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
-  border-radius: 12px;
+  border-radius: 0;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 

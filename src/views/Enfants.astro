@@ -1,0 +1,148 @@
+---
+// Page « Babies & children » / « Bébés & enfants » : le Shonishin
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageEntete from '../components/PageEntete.astro';
+import Section from '../components/Section.astro';
+import CartesSoins from '../components/CartesSoins.astro';
+import Faq from '../components/Faq.astro';
+import Appel from '../components/Appel.astro';
+import { lien, type Lang } from '../i18n/routes.ts';
+import { cartesSoins } from '../i18n/soins.ts';
+import { filAriane, service, faqPage } from '../utils/schema.ts';
+
+import imageEnfant from '../images/photos/enfant-soin.jpg';
+import imageTeishin from '../images/photos/teishin.jpg';
+import imageMoxa from '../images/photos/moxa-dos.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const contenu = {
+  en: {
+    title: 'Acupuncture for Babies & Children (Shonishin) | Sebastian Brousse',
+    description: 'Shonishin, the gentle Japanese acupuncture for babies and children: no needles inserted, short sessions, simple home care for parents. Bristol and Brittany.',
+    surtitre: 'Shonishin',
+    h1: 'Acupuncture for babies and children',
+    kanjiSens: 'Shonishin',
+    intro: [
+      'Shonishin (小児針, “needle for little children”) is the Japanese system of paediatric acupuncture. No needles are inserted: small, smooth instruments are used to stroke, rub and gently tap the skin along the meridians.',
+      'It is quick, painless and most children enjoy it. Parents stay with their child throughout and are shown simple techniques to continue at home.',
+    ],
+    rdv: 'Book a session for your child',
+    imageAlt: 'A young child sitting on the treatment couch among soft toys, with an adult beside the couch',
+    seanceTitre: 'How a session goes',
+    seance: [
+      'Sebastian takes time to talk with you about your child: their health, sleep, appetite, character and what has brought you to the clinic. He then feels the pulse and the abdomen, and looks at the skin and the meridians, in the way of Japanese acupuncture.',
+      'The treatment itself is short: a few minutes for a baby, around fifteen to twenty minutes for an older child. Your child stays dressed, apart from uncovering the arms, legs, tummy or back, and can sit on your lap or play with a favourite toy.',
+      'Shonishin is usually given as a short series of regular sessions, often weekly. Sebastian will tell you what he suggests after the first consultation.',
+    ],
+    outilsTitre: 'Gentle instruments, no needles',
+    outils: [
+      'The traditional Shonishin instruments are rounded, combed or spoon-shaped tools in metal. They are moved lightly and rhythmically over the skin: the sensation is a little like being stroked with a smooth pebble or a soft brush.',
+      'For older children who are happy with it, Sebastian may also use a <strong>teishin</strong> (a rounded, non-insertive instrument), extremely fine needles that are barely inserted, or a little warming <a href="{moxa}">moxa</a>.',
+    ],
+    teishinAlt: 'Two Japanese teishin: polished metal instruments with a rounded tip, used without piercing the skin',
+    pourquoiTitre: 'Why parents come',
+    pourquoi: [
+      'In Japan, Shonishin is part of everyday family care, and many parents bring their children regularly from the first months of life. In the clinic, Sebastian sees babies from a few weeks old, children and teenagers.',
+      'Parents come for many reasons, often because they would like a gentle complement to their child\'s usual care, or because their child is sensitive or afraid of needles. Sebastian is happy to talk with you beforehand about whether Shonishin is appropriate for your child.',
+    ],
+    precaution: 'Shonishin does not replace a medical opinion. If your child is unwell, please consult your GP, paediatrician or health visitor, and let Sebastian know about any treatment your child is receiving.',
+    maisonTitre: 'Shonishin at home',
+    maison: [
+      'Parents are encouraged to learn a few simple Shonishin techniques to use at home between sessions. Sebastian shows you what to do, with your fingertips or a simple tool such as a teaspoon, so that the treatment can continue in a relaxed moment of the day.',
+      'Many parents find it a lovely moment of closeness with their child.',
+    ],
+    moxaAlt: 'Small cones of moxa warming points on the upper back during a treatment',
+    faqTitre: 'Questions from parents',
+    faq: [
+      { question: 'From what age can a child have Shonishin?', reponse: 'Shonishin can be given from the first weeks of life, through childhood and into the teenage years. The techniques and the length of the session are adapted to the age of the child.' },
+      { question: 'Will my child feel any needles?', reponse: 'No needles are inserted in Shonishin. The instruments only stroke, rub or tap the skin. Fine needles are only used with older children who are comfortable with them, and never without your agreement.' },
+      { question: 'Can I stay with my child?', reponse: 'Yes, a parent always stays with the child during the whole session. Babies are often treated on their parent\'s lap.' },
+      { question: 'How many sessions will be needed?', reponse: 'It depends on each child. Shonishin is usually given as a short series of regular sessions, often once a week. Sebastian will discuss this with you after the first consultation.' },
+      { question: 'How much does a session cost?', reponse: 'Fees depend on the age of the child and on the clinic. Current fees are listed on the Contact & clinics page, and can be discussed for large families or anyone finding them difficult.' },
+    ],
+    autresTitre: 'Other treatments',
+  },
+  fr: {
+    title: 'Acupuncture pour bébés et enfants (Shonishin) | Sebastian Brousse',
+    description: "Le Shonishin, acupuncture japonaise douce pour bébés et enfants : sans aiguille piquée, séances courtes, gestes simples à la maison. Près de Redon et à Bristol.",
+    surtitre: 'Shonishin',
+    h1: 'Acupuncture pour les bébés et les enfants',
+    kanjiSens: 'Shonishin',
+    intro: [
+      "Le Shonishin (小児針, « aiguille pour les petits enfants ») est le système japonais d'acupuncture pédiatrique. Aucune aiguille n'est piquée : de petits instruments lisses servent à effleurer, frotter et tapoter doucement la peau le long des méridiens.",
+      "C'est rapide, sans douleur, et la plupart des enfants apprécient. Les parents restent avec leur enfant pendant toute la séance et apprennent des gestes simples à poursuivre à la maison.",
+    ],
+    rdv: 'Prendre rendez-vous pour votre enfant',
+    imageAlt: "Un jeune enfant assis sur la table de soin au milieu de ses peluches, avec un adulte à côté",
+    seanceTitre: "Comment se passe une séance",
+    seance: [
+      "Sebastian prend le temps de parler avec vous de votre enfant : sa santé, son sommeil, son appétit, son caractère et ce qui vous amène au cabinet. Il prend ensuite les pouls, palpe le ventre et observe la peau et les méridiens, comme le veut l'acupuncture japonaise.",
+      "Le soin lui-même est court : quelques minutes pour un bébé, quinze à vingt minutes environ pour un enfant plus grand. Votre enfant reste habillé, on découvre seulement les bras, les jambes, le ventre ou le dos, et il peut rester sur vos genoux ou jouer avec son doudou.",
+      "Le Shonishin se pratique en général en une courte série de séances régulières, souvent hebdomadaires. Sebastian vous dira ce qu'il propose après la première consultation.",
+    ],
+    outilsTitre: 'Des instruments doux, sans aiguille',
+    outils: [
+      "Les instruments traditionnels du Shonishin sont de petits outils en métal, arrondis, en forme de peigne ou de cuillère. Ils glissent sur la peau de façon légère et rythmée : la sensation ressemble à celle d'un galet lisse ou d'une brosse douce.",
+      "Avec les enfants plus grands qui sont d'accord, Sebastian peut aussi utiliser un <strong>teishin</strong> (instrument arrondi qui ne pique pas), des aiguilles extrêmement fines à peine posées, ou un peu de <a href=\"{moxa}\">moxa</a> pour réchauffer.",
+    ],
+    teishinAlt: "Deux teishin japonais : instruments en métal poli à bout arrondi, utilisés sans piquer la peau",
+    pourquoiTitre: 'Pourquoi les parents consultent',
+    pourquoi: [
+      "Au Japon, le Shonishin fait partie des soins familiaux du quotidien, et beaucoup de parents y emmènent leurs enfants dès les premiers mois. Au cabinet, Sebastian reçoit des bébés de quelques semaines, des enfants et des adolescents.",
+      "Les parents viennent pour des raisons très variées, souvent parce qu'ils souhaitent un soin doux en complément du suivi habituel de leur enfant, ou parce que leur enfant est sensible ou a peur des aiguilles. En France, l'acupuncture pédiatrique reste peu développée, contrairement au Japon, à la Chine, aux États-Unis ou à l'Angleterre. Sebastian répond volontiers à vos questions avant un premier rendez-vous.",
+    ],
+    precaution: "Le Shonishin ne remplace pas un avis médical. Si votre enfant est malade, consultez votre médecin, votre pédiatre ou la PMI, et signalez à Sebastian les traitements que suit votre enfant.",
+    maisonTitre: 'Le Shonishin à la maison',
+    maison: [
+      "Les parents sont encouragés à apprendre quelques gestes simples de Shonishin à faire à la maison entre les séances. Sebastian vous montre comment faire, du bout des doigts ou avec un objet simple comme une petite cuillère, pour que le soin continue dans un moment calme de la journée.",
+      "Beaucoup de parents y trouvent un beau moment de complicité avec leur enfant.",
+    ],
+    moxaAlt: "De petits cônes de moxa réchauffent des points du haut du dos pendant un soin",
+    faqTitre: 'Les questions des parents',
+    faq: [
+      { question: "À partir de quel âge un enfant peut-il recevoir du Shonishin ?", reponse: "Le Shonishin se pratique dès les premières semaines de vie, pendant toute l'enfance et jusqu'à l'adolescence. Les techniques et la durée de la séance sont adaptées à l'âge de l'enfant." },
+      { question: 'Mon enfant va-t-il sentir des aiguilles ?', reponse: "Aucune aiguille n'est piquée en Shonishin. Les instruments effleurent, frottent ou tapotent seulement la peau. Des aiguilles très fines ne sont utilisées qu'avec des enfants plus grands qui sont à l'aise, et jamais sans votre accord." },
+      { question: 'Puis-je rester avec mon enfant ?', reponse: "Oui, un parent reste toujours avec l'enfant pendant toute la séance. Les bébés sont souvent soignés sur les genoux de leur parent." },
+      { question: 'Combien de séances faut-il prévoir ?', reponse: "Cela dépend de chaque enfant. Le Shonishin se pratique en général en une courte série de séances régulières, souvent une fois par semaine. Sebastian en parle avec vous après la première consultation." },
+      { question: 'Combien coûte une séance ?', reponse: "Le tarif dépend de l'âge de l'enfant et du cabinet. Les tarifs à jour sont sur la page Contact & cabinets ; ils restent négociables pour les familles nombreuses ou en cas de difficulté." },
+    ],
+    autresTitre: 'Les autres soins',
+  },
+};
+
+const t = contenu[lang];
+const liens = (html: string) => html.replace('{moxa}', lien('moxibustion', lang));
+const schema = [filAriane('children', lang), service('children', lang, t.description), faqPage('children', lang, t.faq)];
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang} page="children" schema={schema}>
+  <PageEntete lang={lang} page="children" titre={t.h1} surtitre={t.surtitre} kanji="小児針" kanjiSens={t.kanjiSens} image={imageEnfant} imageAlt={t.imageAlt}>
+    {t.intro.map((p) => <p>{p}</p>)}
+    <a slot="boutons" class="bouton-fonce" href={lien('contact', lang)}>{t.rdv}</a>
+  </PageEntete>
+
+  <Section titre={t.seanceTitre} fond>
+    {t.seance.map((p) => <p>{p}</p>)}
+  </Section>
+
+  <Section titre={t.outilsTitre} image={imageTeishin} imageAlt={t.teishinAlt}>
+    {t.outils.map((p) => <p set:html={liens(p)} />)}
+  </Section>
+
+  <Section titre={t.pourquoiTitre} fond>
+    {t.pourquoi.map((p) => <p>{p}</p>)}
+    <div class="encadre"><p>{t.precaution}</p></div>
+  </Section>
+
+  <Section titre={t.maisonTitre} image={imageMoxa} imageAlt={t.moxaAlt} inverse>
+    {t.maison.map((p) => <p>{p}</p>)}
+  </Section>
+
+  <Faq titre={t.faqTitre} questions={t.faq} />
+
+  <CartesSoins lang={lang} titre={t.autresTitre} cartes={cartesSoins[lang]} exclure="children" fond={false} />
+
+  <Appel lang={lang} />
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+// Bandeau d'information en haut de toutes les pages (« En ce moment en Bretagne… »).
+// Texte modifiable par Sebastian dans Pages CMS : src/content/settings/banner.yml
+import { getEntry } from 'astro:content';
+import { lien, routes, type Lang, type PageKey } from '../i18n/routes.ts';
+import { ui } from '../i18n/ui.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const b = (await getEntry('settings', 'banner'))?.data;
+const texte = b ? (lang === 'fr' && b.text_fr ? b.text_fr : b.text_en) : '';
+const libelle = b ? (lang === 'fr' && b.link_label_fr ? b.link_label_fr : b.link_label_en) : '';
+const cible = b?.link && b.link in routes ? lien(b.link as PageKey, lang) : '';
+---
+
+{b?.show && texte && (
+  <aside class="bandeau" aria-label={ui[lang].bannerLabel}>
+    <p>
+      <span class="soleil" aria-hidden="true"></span>
+      <span>{texte}</span>
+      {cible && libelle && <a href={cible}>{libelle}</a>}
+    </p>
+  </aside>
+)}
+
+<style>
+.bandeau {
+  background: var(--color-marque);
+  color: var(--color-text-inverse);
+  padding: 0.6rem var(--marge-page);
+}
+
+.bandeau p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.soleil {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.bandeau a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.bandeau a:hover,
+.bandeau a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.bandeau a:focus-visible {
+  outline-color: var(--color-text-inverse);
+}
+
+@media (max-width: 600px) {
+  .bandeau {
+    padding-block: 0.5rem;
+  }
+
+  .bandeau p {
+    font-size: 0.875rem;
+    gap: 0.1rem 0.6rem;
+  }
+
+  .soleil {
+    display: none;
+  }
+}
+</style>

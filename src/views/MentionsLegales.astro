@@ -1,0 +1,106 @@
+---
+// Mentions légales / Legal notice (éditeur établi en France : loi pour la confiance dans l'économie numérique)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilAriane from '../components/FilAriane.astro';
+import { siteConfig } from '../config/site.ts';
+import { lien, type Lang } from '../i18n/routes.ts';
+import { ui } from '../i18n/ui.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = siteConfig.legal;
+const h = siteConfig.hebergeur;
+const nt = ui[lang].newTab;
+
+const t = {
+  en: {
+    title: 'Legal notice | Sebastian Brousse, Japanese acupuncture',
+    description: 'Legal notice of brousseacupuncture.com: website publisher, publication director, hosting provider, intellectual property and credits.',
+    h1: 'Legal notice',
+    editeur: 'Website publisher',
+    forme: 'Sole trader (entreprise individuelle, France)',
+    siret: 'SIRET number',
+    adresse: 'Registered address',
+    tel: 'Telephone',
+    email: 'Email',
+    directeur: 'Publication director',
+    realisation: 'Website design',
+    hebergement: 'Hosting',
+    propriete: 'Intellectual property',
+    proprieteTexte: 'The texts and photographs on this website belong to Sebastian Brousse, unless otherwise stated, and may not be reproduced without permission. The cherry blossom illustration is used with permission.',
+    polices: 'Fonts: Shippori Mincho and Zen Kaku Gothic New (SIL Open Font License).',
+    sante: 'Health information',
+    santeTexte: 'The information on this website is general and is not medical advice. Acupuncture does not replace a diagnosis or treatment by a doctor or other health professional.',
+    donnees: 'Personal data',
+    donneesTexte: 'See the',
+    donneesLien: 'privacy notice',
+  },
+  fr: {
+    title: 'Mentions légales | Sebastian Brousse, acupuncture japonaise',
+    description: "Mentions légales du site brousseacupuncture.com : éditeur, directeur de la publication, hébergeur, propriété intellectuelle et crédits.",
+    h1: 'Mentions légales',
+    editeur: 'Éditeur du site',
+    forme: l.formeJuridique,
+    siret: 'SIRET',
+    adresse: 'Adresse',
+    tel: 'Téléphone',
+    email: 'E-mail',
+    directeur: 'Directeur de la publication',
+    realisation: 'Réalisation du site',
+    hebergement: 'Hébergement',
+    propriete: 'Propriété intellectuelle',
+    proprieteTexte: "Sauf mention contraire, les textes et photographies de ce site sont la propriété de Sebastian Brousse et ne peuvent être reproduits sans autorisation. L'illustration de cerisier est utilisée avec autorisation.",
+    polices: 'Polices : Shippori Mincho et Zen Kaku Gothic New (SIL Open Font License).',
+    sante: 'Informations de santé',
+    santeTexte: "Les informations de ce site sont générales et ne constituent pas un avis médical. L'acupuncture ne remplace pas un diagnostic ni un traitement par un médecin ou un autre professionnel de santé.",
+    donnees: 'Données personnelles',
+    donneesTexte: 'Voir la',
+    donneesLien: 'politique de confidentialité',
+  },
+}[lang];
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang} page="legal">
+  <section class="legal">
+    <div class="prose texte">
+      <FilAriane lang={lang} page="legal" />
+      <h1>{t.h1}</h1>
+
+      <h2>{t.editeur}</h2>
+      <p>
+        {l.raisonSociale} · {t.forme}<br />
+        {t.siret} : {l.siret}<br />
+        {t.adresse} : {l.adresseSiege}<br />
+        {t.tel} : <a href={`tel:${siteConfig.telephone}`}>{siteConfig.telephoneAffiche}</a><br />
+        {t.email} : <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+      </p>
+      <p>{t.directeur} : {l.directeurPublication}</p>
+
+      <h2>{t.realisation}</h2>
+      <p><a href={siteConfig.createur.url} target="_blank" rel="noopener noreferrer">{siteConfig.createur.nom}<span class="sr-only"> {nt}</span></a></p>
+
+      <h2>{t.hebergement}</h2>
+      <p>
+        {h.nom}<br />
+        {h.adresse}<br />
+        <a href={h.site} target="_blank" rel="noopener noreferrer">{h.site}<span class="sr-only"> {nt}</span></a>
+      </p>
+
+      <h2>{t.propriete}</h2>
+      <p>{t.proprieteTexte}</p>
+      <p>{t.polices}</p>
+
+      <h2>{t.sante}</h2>
+      <p>{t.santeTexte}</p>
+
+      <h2>{t.donnees}</h2>
+      <p>{t.donneesTexte} <a href={lien('privacy', lang)}>{t.donneesLien}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal {
+    padding: clamp(1.5rem, 4vw, 2.5rem) var(--marge-page) var(--espace-section);
+  }
+</style>

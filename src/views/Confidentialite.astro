@@ -1,0 +1,63 @@
+---
+// Politique de confidentialité / Privacy notice (RGPD et UK GDPR)
+// Le site ne dépose aucun cookie, n'a ni formulaire ni outil de mesure d'audience.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilAriane from '../components/FilAriane.astro';
+import { siteConfig } from '../config/site.ts';
+import type { Lang } from '../i18n/routes.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const t = {
+  en: {
+    title: 'Privacy notice | Sebastian Brousse, Japanese acupuncture',
+    description: 'Privacy notice of brousseacupuncture.com: no cookies, no tracking, no forms. How messages sent to Sebastian Brousse are used, and your rights.',
+    h1: 'Privacy notice',
+    sections: [
+      ['No cookies, no tracking', ['This website does not use any cookies, analytics or advertising tools, and does not load any content from other websites (fonts, maps or videos). There is no form on the website.']],
+      ['Messages you send', ['When you contact Sebastian by text message, WhatsApp or email, your name, contact details and message are used only to reply to you and to organise your appointments. They are not passed on to anyone, and are deleted when they are no longer needed.', 'WhatsApp is a service of Meta Platforms: when you use the WhatsApp link, its own privacy policy applies.']],
+      ['Health information', ['Information about your health shared during consultations is covered by professional confidentiality and is kept securely, separately from this website.']],
+      ['Hosting', ['Like any website, the host\'s server keeps technical logs (IP address, date and page requested) for security purposes, for a limited time. The hosting provider is listed in the legal notice.']],
+      ['Your rights', ['You may ask to access, correct or delete your personal data at any time by writing to {email}. If you are not satisfied with the reply, you may complain to the Information Commissioner\'s Office (UK) or to the CNIL (France).']],
+      ['Data controller', ['Sebastian Brousse, 1 La Cossais, 35390 Sainte-Anne-sur-Vilaine, France.']],
+    ],
+  },
+  fr: {
+    title: 'Politique de confidentialité | Sebastian Brousse',
+    description: "Politique de confidentialité de brousseacupuncture.com : aucun cookie, aucun traceur, aucun formulaire. Utilisation des messages envoyés et vos droits.",
+    h1: 'Politique de confidentialité',
+    sections: [
+      ['Aucun cookie, aucun traceur', ["Ce site n'utilise aucun cookie, aucun outil de mesure d'audience ni de publicité, et ne charge aucun contenu depuis d'autres sites (polices, cartes ou vidéos). Il n'y a aucun formulaire sur le site."]],
+      ['Les messages que vous envoyez', ["Lorsque vous contactez Sebastian par SMS, WhatsApp ou e-mail, votre nom, vos coordonnées et votre message servent uniquement à vous répondre et à organiser vos rendez-vous. Ils ne sont transmis à personne et sont supprimés lorsqu'ils ne sont plus utiles.", "WhatsApp est un service de Meta Platforms : lorsque vous utilisez le lien WhatsApp, sa propre politique de confidentialité s'applique."]],
+      ['Informations de santé', ["Les informations sur votre santé partagées pendant les consultations sont couvertes par le secret professionnel et conservées de façon sécurisée, en dehors de ce site."]],
+      ['Hébergement', ["Comme pour tout site, le serveur de l'hébergeur conserve des journaux techniques (adresse IP, date, page demandée) à des fins de sécurité, pendant une durée limitée. L'hébergeur est indiqué dans les mentions légales."]],
+      ['Vos droits', ["Vous pouvez à tout moment demander l'accès, la rectification ou la suppression de vos données personnelles en écrivant à {email}. Si la réponse ne vous satisfait pas, vous pouvez adresser une réclamation à la CNIL (France) ou à l'Information Commissioner's Office (Royaume-Uni)."]],
+      ['Responsable du traitement', ['Sebastian Brousse, 1 La Cossais, 35390 Sainte-Anne-sur-Vilaine, France.']],
+    ],
+  },
+}[lang];
+
+const avecEmail = (p: string) => p.replace('{email}', `<a href="mailto:${siteConfig.email}">${siteConfig.email}</a>`);
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang} page="privacy">
+  <section class="legal">
+    <div class="prose texte">
+      <FilAriane lang={lang} page="privacy" />
+      <h1>{t.h1}</h1>
+      {t.sections.map(([titre, paragraphes]) => (
+        <>
+          <h2>{titre}</h2>
+          {(paragraphes as string[]).map((p) => <p set:html={avecEmail(p)} />)}
+        </>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal {
+    padding: clamp(1.5rem, 4vw, 2.5rem) var(--marge-page) var(--espace-section);
+  }
+</style>

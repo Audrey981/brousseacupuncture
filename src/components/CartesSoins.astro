@@ -1,0 +1,115 @@
+---
+// Cartes cliquables vers les pages de soins : kanji, titre, texte court.
+import Kanji from './Kanji.astro';
+import { lien, type Lang, type PageKey } from '../i18n/routes.ts';
+import { nomsPages } from '../i18n/ui.ts';
+
+interface Carte { page: PageKey; kanji: string; texte: string }
+interface Props { lang: Lang; titre: string; intro?: string; cartes: Carte[]; exclure?: PageKey; fond?: boolean }
+const { lang, titre, intro, cartes, exclure, fond = true } = Astro.props;
+const liste = cartes.filter((c) => c.page !== exclure);
+---
+
+<section class:list={["soins", { fond }]}>
+  <h2 data-apparition>{titre}</h2>
+  {intro && <p class="soins-intro" data-apparition>{intro}</p>}
+  <ul class="soins-liste">
+    {liste.map((c) => (
+      <li data-apparition>
+        <a class="carte" href={lien(c.page, lang)}>
+          <span class="carte-kanji"><Kanji texte={c.kanji} vertical={false} taille="2.6rem" /></span>
+          <span class="carte-titre">{nomsPages[c.page][lang]}</span>
+          <span class="carte-texte">{c.texte}</span>
+          <span class="carte-fleche" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+.soins {
+  padding: var(--espace-section) var(--marge-page);
+  background: var(--color-bg1);
+}
+
+.soins.fond {
+  background: var(--color-bg2);
+}
+
+/* Sur fond blanc, les cartes prennent un fond washi */
+.soins:not(.fond) .carte {
+  background: var(--color-bg2);
+}
+
+.soins-intro {
+  max-width: 62ch;
+}
+
+.soins-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.soins-liste li {
+  display: flex;
+}
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1.5rem 1.4rem 2.6rem;
+  background: var(--color-bg1);
+  border-top: 3px solid var(--color-marque);
+  box-shadow: 0 1px 0 var(--color-trait);
+}
+
+.carte:hover,
+.carte:focus-visible {
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-3px);
+}
+
+.carte-kanji {
+  color: var(--color-marque);
+}
+
+.carte-titre {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.carte:hover .carte-titre,
+.carte:focus-visible .carte-titre {
+  color: var(--color-text-titre);
+}
+
+.carte-texte {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-doux);
+}
+
+.carte-fleche {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1rem;
+  color: var(--color-marque);
+  font-size: 1.3rem;
+  transition: transform 0.2s ease;
+}
+
+.carte:hover .carte-fleche {
+  transform: translateX(4px);
+}
+</style>

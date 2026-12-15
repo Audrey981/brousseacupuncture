@@ -1,0 +1,382 @@
+---
+// Page « Contact & clinics » / « Contact & cabinets »
+// Calendrier et tarifs : modifiables par Sebastian dans Pages CMS (src/content/settings/).
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageEntete from '../components/PageEntete.astro';
+import Faq from '../components/Faq.astro';
+import { siteConfig, villeCodePostal } from '../config/site.ts';
+import type { Lang } from '../i18n/routes.ts';
+import { formatPeriode, ui } from '../i18n/ui.ts';
+import { filAriane, faqPage } from '../utils/schema.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const contenu = {
+  en: {
+    title: 'Contact & Clinics in Bristol and Brittany | Sebastian Brousse',
+    description: 'Book Japanese acupuncture with Sebastian Brousse by text, WhatsApp or email. Clinics in Bristol (England) and Sainte-Anne-sur-Vilaine (Brittany), dates and fees.',
+    surtitre: 'Bristol · Brittany',
+    h1: 'Contact & clinics',
+    kanjiSens: 'Contact',
+    intro: [
+      'To book a session or ask a question, please send Sebastian a text message, a WhatsApp message or an email. He will reply as soon as possible, usually outside treatment times.',
+    ],
+    sms: 'Send a text',
+    whatsapp: 'WhatsApp',
+    email: 'Send an email',
+    smsBody: 'Hello, I would like to book a session.',
+    cabinetsTitre: 'The two clinics',
+    carte: 'See on a map',
+    zone: 'Patients come from',
+    calendrierTitre: 'Clinic dates',
+    calendrierIntro: 'Sebastian works in Brittany for about six weeks each season, and in Bristol the rest of the year. First consultations for new patients are offered at the start of each period: regular patients are advised to book each season in advance.',
+    calendrierVide: 'The next dates will be published here soon. Please get in touch to find out when Sebastian will be in your area.',
+    pays: { france: 'Brittany (France)', uk: 'Bristol (England)' },
+    tarifsTitre: 'Fees',
+    tarifsFrance: 'In France (2027)',
+    tarifsUk: 'In England',
+    tarifsUkVide: 'Please ask Sebastian for the current fees in Bristol.',
+    tarifsVide: 'Please ask Sebastian for the current fees.',
+    patient: 'Patient',
+    premiere: 'First consultation',
+    premiereDetail: 'traditional diagnosis and first treatment',
+    soin: 'Treatment',
+    faqTitre: 'Practical questions',
+    faq: [
+      { question: 'How do I book a first appointment?', reponse: 'Send a text, a WhatsApp message or an email with your name, the clinic you would like to come to (Brittany or Bristol) and, for a child, their age. Sebastian will reply with the available times.' },
+      { question: 'In which language are consultations given?', reponse: 'Sebastian is bilingual: consultations are given in English or in French, in both clinics.' },
+      { question: 'How should I pay?', reponse: 'Please ask Sebastian about payment methods when you book.' },
+      { question: 'What if I need to cancel?', reponse: 'Please let Sebastian know as early as possible by text, WhatsApp or email, so that the time can be offered to another patient.' },
+    ],
+  },
+  fr: {
+    title: 'Contact et cabinets : Bretagne et Bristol | Sebastian Brousse',
+    description: "Prendre rendez-vous avec Sebastian Brousse par SMS, WhatsApp ou e-mail. Cabinets à Sainte-Anne-sur-Vilaine (Ille-et-Vilaine) et à Bristol : dates et tarifs.",
+    surtitre: 'Bretagne · Bristol',
+    h1: 'Contact & cabinets',
+    kanjiSens: 'Contact',
+    intro: [
+      "Pour prendre rendez-vous ou poser une question, merci d'envoyer à Sebastian un SMS, un message WhatsApp ou un e-mail. Il vous répondra dès que possible, en général en dehors des heures de soin.",
+    ],
+    sms: 'Envoyer un SMS',
+    whatsapp: 'WhatsApp',
+    email: 'Écrire un e-mail',
+    smsBody: 'Bonjour, je souhaite prendre rendez-vous.',
+    cabinetsTitre: 'Les deux cabinets',
+    carte: 'Voir sur une carte',
+    zone: 'Les patients viennent de',
+    calendrierTitre: "Périodes d'ouverture",
+    calendrierIntro: "Sebastian consulte en Bretagne environ six semaines à chaque saison, et à Bristol le reste de l'année. Les premières consultations pour les nouveaux patients sont proposées en début de période : il est conseillé aux patients habituels de réserver à l'avance leurs séances pour chaque saison.",
+    calendrierVide: "Les prochaines dates seront bientôt publiées ici. N'hésitez pas à contacter Sebastian pour savoir quand il sera près de chez vous.",
+    pays: { france: 'Bretagne (France)', uk: 'Bristol (Angleterre)' },
+    tarifsTitre: 'Tarifs',
+    tarifsFrance: 'En France (2027)',
+    tarifsUk: 'En Angleterre',
+    tarifsUkVide: 'Merci de demander à Sebastian les tarifs en vigueur à Bristol.',
+    tarifsVide: 'Merci de demander à Sebastian les tarifs en vigueur.',
+    patient: 'Patient',
+    premiere: 'Première consultation',
+    premiereDetail: 'diagnostic traditionnel et premier soin',
+    soin: "Soin d'acupuncture",
+    faqTitre: 'Questions pratiques',
+    faq: [
+      { question: 'Comment prendre un premier rendez-vous ?', reponse: "Envoyez un SMS, un message WhatsApp ou un e-mail avec votre nom, le cabinet souhaité (Bretagne ou Bristol) et, pour un enfant, son âge. Sebastian vous répondra avec les créneaux disponibles." },
+      { question: 'En quelle langue se passent les consultations ?', reponse: "Sebastian est bilingue : les consultations se font en français ou en anglais, dans les deux cabinets." },
+      { question: 'Comment régler la séance ?', reponse: "Demandez à Sebastian les moyens de paiement acceptés au moment de prendre rendez-vous." },
+      { question: "Et si je dois annuler ?", reponse: "Prévenez Sebastian le plus tôt possible par SMS, WhatsApp ou e-mail, afin que le créneau puisse être proposé à un autre patient." },
+    ],
+  },
+};
+
+const t = contenu[lang];
+const choix = (en?: string, fr?: string) => (lang === 'fr' && fr ? fr : en ?? '');
+
+const aujourdhui = new Date();
+aujourdhui.setHours(0, 0, 0, 0);
+const periodes = ((await getEntry('settings', 'calendar'))?.data.periods ?? [])
+  .filter((p) => p.end >= aujourdhui)
+  .sort((a, b) => a.start.getTime() - b.start.getTime());
+
+const tarifs = (await getEntry('settings', 'fees'))?.data;
+const sms = `sms:${siteConfig.telephone}?&body=${encodeURIComponent(t.smsBody)}`;
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang} page="contact" schema={[filAriane('contact', lang), faqPage('contact', lang, t.faq)]}>
+  <PageEntete lang={lang} page="contact" titre={t.h1} surtitre={t.surtitre} kanji="連絡" kanjiSens={t.kanjiSens}>
+    {t.intro.map((p) => <p>{p}</p>)}
+    <ul class="moyens">
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <a href={`tel:${siteConfig.telephone}`}>{siteConfig.telephoneAffiche}</a>
+        <span class="doux">({ui[lang].smsWhatsapp})</span>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+      </li>
+    </ul>
+    <Fragment slot="boutons">
+      <a class="bouton-fonce" href={sms}>{t.sms}</a>
+      <a class="bouton-clair" href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer">{t.whatsapp}<span class="sr-only"> {ui[lang].newTab}</span></a>
+      <a class="bouton-clair" href={`mailto:${siteConfig.email}`}>{t.email}</a>
+    </Fragment>
+  </PageEntete>
+
+  <section class="cabinets">
+    <h2>{t.cabinetsTitre}</h2>
+    <div class="cabinets-grille">
+      {siteConfig.cabinets.map((c) => (
+        <article class="cabinet" data-apparition>
+          <h3>{c.nom[lang]}</h3>
+          <address>
+            {c.rue}<br />
+            {villeCodePostal(c)}<br />
+            {c.region}, {c.paysNom[lang]}
+          </address>
+          <p class="zone"><strong>{t.zone}</strong> {c.zone.slice(0, 6).join(', ')}.</p>
+          <a class="lien-carte" href={c.carteUrl} target="_blank" rel="noopener noreferrer">{t.carte}<span class="sr-only"> : {c.ville} {ui[lang].newTab}</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="calendrier" id="calendar">
+    <h2>{t.calendrierTitre}</h2>
+    <p class="intro-section">{t.calendrierIntro}</p>
+    {periodes.length === 0 ? <p>{t.calendrierVide}</p> : (
+      <ol class="periodes">
+        {periodes.map((p) => (
+          <li class:list={['periode', p.country]}>
+            <span class="periode-pays">{t.pays[p.country]}</span>
+            <span class="periode-dates">{formatPeriode(p.start, p.end, lang).replace(/^du /, '')}</span>
+            {choix(p.note_en, p.note_fr) && <span class="periode-note">{choix(p.note_en, p.note_fr)}</span>}
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+
+  <section class="tarifs" id="fees">
+    <h2>{t.tarifsTitre}</h2>
+    <div class="tarifs-grille">
+      <div>
+        <h3>{t.tarifsFrance}</h3>
+        {tarifs?.france?.length ? (
+          <table>
+            <thead>
+              <tr><th scope="col">{t.patient}</th><th scope="col">{t.premiere}<span class="detail">{t.premiereDetail}</span></th><th scope="col">{t.soin}</th></tr>
+            </thead>
+            <tbody>
+              {tarifs.france.map((l) => (
+                <tr><th scope="row">{choix(l.label_en, l.label_fr)}</th><td>{l.first}</td><td>{l.treatment}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        ) : <p>{t.tarifsVide}</p>}
+      </div>
+      <div>
+        <h3>{t.tarifsUk}</h3>
+        {tarifs?.uk?.length ? (
+          <table>
+            <thead>
+              <tr><th scope="col">{t.patient}</th><th scope="col">{t.premiere}<span class="detail">{t.premiereDetail}</span></th><th scope="col">{t.soin}</th></tr>
+            </thead>
+            <tbody>
+              {tarifs.uk.map((l) => (
+                <tr><th scope="row">{choix(l.label_en, l.label_fr)}</th><td>{l.first}</td><td>{l.treatment}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        ) : <p>{t.tarifsUkVide}</p>}
+      </div>
+    </div>
+    {choix(tarifs?.note_en, tarifs?.note_fr) && <p class="encadre note-tarifs">{choix(tarifs?.note_en, tarifs?.note_fr)}</p>}
+  </section>
+
+  <Faq titre={t.faqTitre} questions={t.faq} fond={false} />
+</BaseLayout>
+
+<style>
+.moyens {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.moyens li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.moyens svg {
+  color: var(--color-marque);
+  flex-shrink: 0;
+}
+
+.moyens a {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.moyens a:hover {
+  color: var(--color-text-titre);
+  text-decoration: underline;
+}
+
+.doux {
+  color: var(--color-text-doux);
+  font-size: var(--text-sm);
+}
+
+.cabinets,
+.calendrier,
+.tarifs {
+  padding: var(--espace-section) var(--marge-page);
+}
+
+.cabinets,
+.tarifs {
+  background: var(--color-bg2);
+}
+
+.cabinets-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.cabinet {
+  padding: 1.75rem;
+  background: var(--color-bg1);
+  border-top: 3px solid var(--color-marque);
+}
+
+.cabinet h3 {
+  font-weight: 700;
+}
+
+address {
+  font-style: normal;
+  margin-bottom: 1rem;
+}
+
+.zone {
+  font-size: var(--text-sm);
+  color: var(--color-text-doux);
+}
+
+.zone strong {
+  color: var(--color-text);
+}
+
+.lien-carte {
+  color: var(--color-text-titre);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.intro-section {
+  max-width: 70ch;
+}
+
+.periodes {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  max-width: 820px;
+}
+
+.periode {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 0 1rem 1.4rem;
+  border-bottom: 1px solid var(--color-trait);
+  position: relative;
+}
+
+/* Soleil rouge plein pour la France, cercle pour l'Angleterre */
+.periode::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.55rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-marque);
+}
+
+.periode.france::before {
+  background: var(--color-marque);
+}
+
+.periode-pays {
+  font-weight: 700;
+  color: var(--color-text-titre);
+}
+
+.periode-note {
+  grid-column: 2;
+  font-size: var(--text-sm);
+  color: var(--color-text-doux);
+}
+
+.tarifs-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-bg1);
+  font-size: var(--text-sm);
+}
+
+th,
+td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-trait);
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--color-marque);
+  color: var(--color-text-inverse);
+  font-weight: 700;
+}
+
+.detail {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85em;
+}
+
+tbody th {
+  font-weight: 700;
+}
+
+.note-tarifs {
+  margin-top: 2rem;
+  max-width: 70ch;
+  background: var(--color-bg1);
+}
+
+@media (max-width: 600px) {
+  .periode {
+    grid-template-columns: 1fr;
+  }
+
+  .periode-note {
+    grid-column: 1;
+  }
+}
+</style>

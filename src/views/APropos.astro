@@ -1,0 +1,139 @@
+---
+// Page « About » / « À propos » : parcours, formations, associations.
+// Diplômes et adhésions repris du dépliant : À FAIRE CONFIRMER par Sebastian (toujours valables ?).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageEntete from '../components/PageEntete.astro';
+import Section from '../components/Section.astro';
+import Appel from '../components/Appel.astro';
+import { siteConfig } from '../config/site.ts';
+import { lien, type Lang } from '../i18n/routes.ts';
+import { filAriane, racine } from '../utils/schema.ts';
+
+import imagePortrait from '../images/photos/sebastian-cabinet.jpg';
+import imageJapon from '../images/photos/maitre-japon.jpg';
+import imageHerboristerie from '../images/photos/sebastian-herboristerie.jpg';
+import imageArbre from '../images/photos/arbre.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const contenu = {
+  en: {
+    title: 'About Sebastian Brousse, Japanese Acupuncturist',
+    description: 'Sebastian Brousse has practised acupuncture since 2003: Five Element training in England, Shonishin and moxibustion in Japan, Toyohari meridian therapy.',
+    surtitre: siteConfig.praticien.titres,
+    h1: 'Sebastian Brousse',
+    kanjiSens: 'The way',
+    intro: [
+      'Sebastian Brousse is an acupuncturist specialising in Japanese meridian therapy, and in the care of babies, children, fertility and pregnancy.',
+      'Bilingual in English and French, he has practised since 2003 and divides his year between Brittany and Bristol.',
+    ],
+    portraitAlt: 'Sebastian Brousse in his treatment room',
+    parcoursTitre: 'His path',
+    parcours: [
+      'Sebastian first trained as a <strong>Five Element acupuncturist</strong> in England, qualifying in 2003. He then studied <strong>Chinese paediatric acupuncture</strong> and Traditional Chinese Medicine.',
+      'In 2009 he travelled to Japan to study <strong>Shonishin and moxibustion with Masakazu Ikeda</strong>. Since then he has attended regular advanced <strong>Toyohari</strong> training groups in Europe and in Japan.',
+      'For over ten years he ran a clinic in Nantes. He now teaches and practises Shonishin in England and in France, and works half of the year at his clinic in Brittany and the other half in Bristol.',
+    ],
+    japonAlt: 'A Japanese acupuncturist treating a patient during a training session in Japan',
+    approcheTitre: 'His approach',
+    approche: [
+      'Japanese meridian therapy, Shonishin, Toyohari and traditional Five Element acupuncture are still little known in France, where acupuncture is almost always Chinese. Many children do not like the taste of herbs or the feeling of a needle: Sebastian\'s wish is to make safe, gentle and painless acupuncture available to children and their families.',
+      'He takes time to explain the diagnosis and the treatment, so that patients and parents understand what is being done and can take part in the care at home.',
+    ],
+    herboAlt: 'Sebastian Brousse in a white coat in a herbal dispensary, in front of shelves of herbs',
+    diplomesTitre: 'Qualifications and memberships',
+    diplomes: [
+      'Licentiate in Traditional Acupuncture (Lic.Ac.), The College of Traditional Acupuncture, Leamington Spa',
+      'BA (Hons) in Traditional Acupuncture, Oxford Brookes University',
+      'Trained with Jean-Marie Lepeltier (France)',
+      'Member of the British Acupuncture Council (overseas member)',
+      'Member of the UFPMTC (Union française des professionnels de médecine traditionnelle chinoise)',
+      'Member of the European Toyohari Association and of the Japanese Toyohari Medical Association',
+    ],
+    engagementsTitre: 'Commitments',
+    engagements: [
+      'President of the French association <em>La Porte du Cœur</em>, a centre for research and study',
+      'Founder of <em>Bambini Refugee</em>',
+    ],
+    arbreAlt: 'A tree drawn with its branches and its roots, as deep as they are wide',
+  },
+  fr: {
+    title: 'Sebastian Brousse, acupuncteur japonais : parcours',
+    description: "Sebastian Brousse pratique l'acupuncture depuis 2003 : cinq éléments en Angleterre, Shonishin et moxibustion au Japon, thérapie des méridiens Toyohari.",
+    surtitre: siteConfig.praticien.titres,
+    h1: 'Sebastian Brousse',
+    kanjiSens: 'La voie',
+    intro: [
+      "Sebastian Brousse est acupuncteur, spécialisé en thérapie japonaise des méridiens et dans l'accompagnement des bébés, des enfants, de la fertilité et de la grossesse.",
+      "Bilingue français-anglais, il pratique depuis 2003 et partage son année entre la Bretagne et Bristol.",
+    ],
+    portraitAlt: 'Sebastian Brousse dans sa salle de soins',
+    parcoursTitre: 'Son parcours',
+    parcours: [
+      "Sebastian s'est d'abord formé à l'<strong>acupuncture traditionnelle des cinq éléments</strong> en Angleterre, diplômé en 2003. Il a ensuite étudié l'<strong>acupuncture pédiatrique chinoise</strong> et la médecine traditionnelle chinoise.",
+      "En 2009, il est parti au Japon étudier le <strong>Shonishin et la moxibustion auprès de Masakazu Ikeda</strong>. Depuis, il suit régulièrement des groupes de formation avancée en <strong>Toyohari</strong> en Europe et au Japon.",
+      "Pendant plus de dix ans, il a tenu un cabinet à Nantes. Il enseigne et pratique aujourd'hui le Shonishin en France et en Angleterre, et exerce la moitié de l'année à son cabinet de Sainte-Anne-sur-Vilaine, l'autre moitié à Bristol.",
+    ],
+    japonAlt: "Un acupuncteur japonais soigne un patient pendant une formation au Japon",
+    approcheTitre: 'Son approche',
+    approche: [
+      "La thérapie japonaise des méridiens, le Shonishin, le Toyohari et l'acupuncture traditionnelle des cinq éléments sont encore peu connus en France, où l'acupuncture est presque toujours chinoise. Beaucoup d'enfants n'aiment ni le goût des plantes ni la sensation d'une aiguille : Sebastian souhaite rendre accessible aux enfants et à leur famille une acupuncture sûre, douce et sans douleur.",
+      "Il prend le temps d'expliquer le diagnostic et le soin, pour que patients et parents comprennent ce qui est fait et puissent prendre part au soin à la maison.",
+    ],
+    herboAlt: "Sebastian Brousse en blouse blanche dans une herboristerie, devant des étagères de plantes",
+    diplomesTitre: 'Diplômes et affiliations',
+    diplomes: [
+      'Licence en acupuncture traditionnelle (Lic.Ac.), The College of Traditional Acupuncture, Leamington Spa (Angleterre)',
+      'Bachelor (BA Hons) en acupuncture traditionnelle, Oxford Brookes University (Angleterre)',
+      'Formé auprès de Jean-Marie Lepeltier (France)',
+      'Membre du British Acupuncture Council (membre à l\'étranger)',
+      "Membre de l'UFPMTC (Union française des professionnels de médecine traditionnelle chinoise)",
+      "Membre de l'European Toyohari Association et de la Japanese Toyohari Medical Association",
+    ],
+    engagementsTitre: 'Engagements',
+    engagements: [
+      "Président de l'association <em>La Porte du Cœur</em>, centre de recherche et d'étude",
+      'Fondateur de <em>Bambini Refugee</em>',
+    ],
+    arbreAlt: "Un arbre dessiné avec ses branches et ses racines, aussi profondes que larges",
+  },
+};
+
+const t = contenu[lang];
+const schema = [
+  filAriane('about', lang),
+  {
+    "@type": "ProfilePage",
+    "@id": `${racine}/${lang === 'fr' ? 'fr/a-propos' : 'about'}#profile`,
+    "mainEntity": { "@id": `${racine}/#praticien` }
+  }
+];
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang} page="about" schema={schema}>
+  <PageEntete lang={lang} page="about" titre={t.h1} surtitre={t.surtitre} kanji="道" kanjiSens={t.kanjiSens} image={imagePortrait} imageAlt={t.portraitAlt} cadrage="center 30%">
+    {t.intro.map((p) => <p>{p}</p>)}
+  </PageEntete>
+
+  <Section titre={t.parcoursTitre} image={imageJapon} imageAlt={t.japonAlt} fond format="3 / 4">
+    {t.parcours.map((p) => <p set:html={p} />)}
+  </Section>
+
+  <Section titre={t.approcheTitre} image={imageHerboristerie} imageAlt={t.herboAlt} inverse format="3 / 4">
+    {t.approche.map((p) => <p>{p}</p>)}
+    <a class="bouton-clair" href={lien('children', lang)}>{lang === 'fr' ? 'Les soins pour enfants' : 'Treatments for children'}</a>
+  </Section>
+
+  <Section titre={t.diplomesTitre} image={imageArbre} imageAlt={t.arbreAlt} fond format="4 / 5">
+    <ul class="liste-soleil">
+      {t.diplomes.map((d) => <li>{d}</li>)}
+    </ul>
+    <h3>{t.engagementsTitre}</h3>
+    <ul class="liste-soleil">
+      {t.engagements.map((d) => <li set:html={d} />)}
+    </ul>
+  </Section>
+
+  <Appel lang={lang} />
+</BaseLayout>

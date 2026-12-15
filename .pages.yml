@@ -1,0 +1,189 @@
+# Configuration de Pages CMS (https://pagescms.org) : l'espace d'édition de Sebastian.
+# Chaque modification enregistrée crée un commit sur GitHub, ce qui relance la
+# construction et la mise en ligne du site (voir .github/workflows/deploy.yml).
+#
+# Textes : _en = anglais (obligatoire), _fr = français (si vide, le site français
+# affiche le texte anglais).
+
+media:
+  input: src/assets/uploads
+  output: ../../assets/uploads
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  # ── Bandeau d'information en haut de toutes les pages ──
+  - name: banner
+    label: "Bandeau (en haut du site)"
+    type: file
+    path: src/content/settings/banner.yml
+    format: yaml
+    fields:
+      - { name: show, label: "Afficher le bandeau", type: boolean, default: true }
+      - { name: text_en, label: "Texte (anglais)", type: text, required: true,
+          description: "Une ou deux phrases. Ex. : « Back in Bristol from 15 April. »" }
+      - { name: text_fr, label: "Texte (français)", type: text }
+      - { name: link_label_en, label: "Texte du lien (anglais)", type: string,
+          description: "Facultatif. Ex. : « Clinic dates »" }
+      - { name: link_label_fr, label: "Texte du lien (français)", type: string }
+      - name: link
+        label: "Le lien mène vers"
+        type: select
+        options:
+          values:
+            - { value: "", label: "Pas de lien" }
+            - { value: contact, label: "Contact & cabinets (calendrier)" }
+            - { value: workshops, label: "Ateliers & formations" }
+            - { value: gallery, label: "Galerie" }
+            - { value: about, label: "À propos" }
+
+  # ── Calendrier : périodes d'ouverture en France et en Angleterre ──
+  - name: calendar
+    label: "Calendrier des cabinets"
+    type: file
+    path: src/content/settings/calendar.yml
+    format: yaml
+    fields:
+      - name: periods
+        label: "Périodes d'ouverture"
+        description: "Les périodes terminées disparaissent du site automatiquement."
+        type: object
+        list: true
+        fields:
+          - name: country
+            label: "Cabinet"
+            type: select
+            options:
+              values:
+                - { value: france, label: "France (Sainte-Anne-sur-Vilaine)" }
+                - { value: uk, label: "Angleterre (Bristol)" }
+          - { name: start, label: "Du", type: date, required: true }
+          - { name: end, label: "Au", type: date, required: true }
+          - { name: note_en, label: "Remarque (anglais)", type: string }
+          - { name: note_fr, label: "Remarque (français)", type: string }
+
+  # ── Tarifs ──
+  - name: fees
+    label: "Tarifs"
+    type: file
+    path: src/content/settings/fees.yml
+    format: yaml
+    fields:
+      - name: france
+        label: "Tarifs en France"
+        type: object
+        list: true
+        fields:
+          - { name: label_en, label: "Patient (anglais)", type: string, required: true }
+          - { name: label_fr, label: "Patient (français)", type: string, required: true }
+          - { name: first, label: "Première consultation", type: string, description: "Ex. : 65 €" }
+          - { name: treatment, label: "Soin", type: string, description: "Ex. : 55 €" }
+      - name: uk
+        label: "Tarifs en Angleterre"
+        description: "Liste vide : le site indique « tarifs sur demande »."
+        type: object
+        list: true
+        fields:
+          - { name: label_en, label: "Patient (anglais)", type: string, required: true }
+          - { name: label_fr, label: "Patient (français)", type: string, required: true }
+          - { name: first, label: "Première consultation", type: string, description: "Ex. : £60" }
+          - { name: treatment, label: "Soin", type: string, description: "Ex. : £50" }
+      - { name: note_en, label: "Remarque (anglais)", type: text }
+      - { name: note_fr, label: "Remarque (français)", type: text }
+
+  # ── Actualités (page d'accueil) ──
+  - name: news
+    label: "Actualités"
+    type: collection
+    path: src/content/news
+    format: yaml
+    filename: "{year}-{month}-{day}-{primary}.yml"
+    view:
+      fields: [title_en, date, published]
+      primary: title_en
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: published, label: "Publiée", type: boolean, default: true }
+      - { name: date, label: "Date", type: date, required: true }
+      - { name: title_en, label: "Titre (anglais)", type: string, required: true }
+      - { name: title_fr, label: "Titre (français)", type: string }
+      - { name: text_en, label: "Texte (anglais)", type: text, required: true }
+      - { name: text_fr, label: "Texte (français)", type: text }
+      - { name: image, label: "Photo (facultative)", type: image }
+      - { name: image_alt_en, label: "Description de la photo (anglais)", type: string,
+          description: "Ce que montre la photo, pour les personnes malvoyantes et Google." }
+      - { name: image_alt_fr, label: "Description de la photo (français)", type: string }
+
+  # ── Ateliers & formations ──
+  - name: workshops
+    label: "Ateliers & formations"
+    type: collection
+    path: src/content/workshops
+    format: yaml
+    filename: "{primary}.yml"
+    view:
+      fields: [title_en, start, published]
+      primary: title_en
+      sort: [start, title_en]
+    fields:
+      - { name: published, label: "Publié", type: boolean, default: true }
+      - { name: title_en, label: "Titre (anglais)", type: string, required: true }
+      - { name: title_fr, label: "Titre (français)", type: string }
+      - { name: start, label: "Date de début", type: date,
+          description: "Laisser vide si les dates ne sont pas encore fixées." }
+      - { name: end, label: "Date de fin", type: date,
+          description: "Après cette date, l'atelier passe dans « Ateliers passés »." }
+      - { name: dates_en, label: "Dates en clair (anglais)", type: string,
+          description: "Facultatif. Ex. : « Spring 2027, dates to be announced » ou « 3 Saturdays, 10am–4pm »" }
+      - { name: dates_fr, label: "Dates en clair (français)", type: string }
+      - { name: place, label: "Lieu", type: string, description: "Ex. : Sainte-Anne-sur-Vilaine (35)" }
+      - name: country
+        label: "Pays"
+        type: select
+        default: france
+        options:
+          values:
+            - { value: france, label: "France" }
+            - { value: uk, label: "Angleterre" }
+            - { value: online, label: "En ligne" }
+      - name: language
+        label: "Langue de l'atelier"
+        type: select
+        default: both
+        options:
+          values:
+            - { value: fr, label: "Français" }
+            - { value: en, label: "Anglais" }
+            - { value: both, label: "Français et anglais" }
+      - { name: audience_en, label: "Pour qui ? (anglais)", type: string, description: "Ex. : Parents, no experience needed" }
+      - { name: audience_fr, label: "Pour qui ? (français)", type: string }
+      - { name: price, label: "Tarif", type: string, description: "Ex. : 120 € (kit de moxa compris)" }
+      - { name: summary_en, label: "Résumé (anglais)", type: text, required: true }
+      - { name: summary_fr, label: "Résumé (français)", type: text }
+      - { name: details_en, label: "Programme détaillé (anglais)", type: text,
+          description: "Facultatif. Laisser une ligne vide entre deux paragraphes." }
+      - { name: details_fr, label: "Programme détaillé (français)", type: text }
+      - { name: booking_url, label: "Lien d'inscription (facultatif)", type: string,
+          description: "Sinon, le bouton propose d'écrire par e-mail." }
+      - { name: image, label: "Photo", type: image }
+      - { name: image_alt_en, label: "Description de la photo (anglais)", type: string }
+      - { name: image_alt_fr, label: "Description de la photo (français)", type: string }
+
+  # ── Galerie photos ──
+  - name: gallery
+    label: "Galerie photos"
+    type: file
+    path: src/content/settings/gallery.yml
+    format: yaml
+    fields:
+      - name: photos
+        label: "Photos (dans l'ordre d'affichage)"
+        type: object
+        list: true
+        fields:
+          - { name: image, label: "Photo", type: image, required: true }
+          - { name: alt_en, label: "Description de la photo (anglais)", type: string, required: true,
+              description: "Ce que montre la photo, pour les personnes malvoyantes et Google." }
+          - { name: alt_fr, label: "Description de la photo (français)", type: string }
+          - { name: caption_en, label: "Légende affichée (anglais)", type: string }
+          - { name: caption_fr, label: "Légende affichée (français)", type: string }

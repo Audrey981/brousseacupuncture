@@ -1,0 +1,21 @@
+# Tarifs. Laisser une liste vide pour afficher « tarifs sur demande ».
+france:
+  - label_en: Baby
+    label_fr: Bébé
+    first: "65 €"
+    treatment: "55 €"
+  - label_en: Child
+    label_fr: Enfant
+    first: "75 €"
+    treatment: "60 €"
+  - label_en: Teenager
+    label_fr: Adolescent
+    first: "85 €"
+    treatment: "65 €"
+  - label_en: Adult
+    label_fr: Adulte
+    first: "90 €"
+    treatment: "70 €"
+uk: []
+note_en: "Fees can always be discussed for large families, students or anyone finding the usual fee difficult. Please just ask."
+note_fr: "Les tarifs restent toujours négociables pour les familles nombreuses, les étudiants ou toute personne rencontrant des difficultés financières. N'hésitez pas à m'en parler."

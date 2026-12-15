@@ -1,0 +1,263 @@
+---
+// Page « Workshops & courses » / « Ateliers & formations »
+// Ateliers gérés par Sebastian dans Pages CMS (src/content/workshops/).
+// À venir : sans date de fin ou date de fin non passée (le site est reconstruit chaque jour).
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageEntete from '../components/PageEntete.astro';
+import Section from '../components/Section.astro';
+import Appel from '../components/Appel.astro';
+import { siteConfig } from '../config/site.ts';
+import { lien, urlAbsolue, type Lang } from '../i18n/routes.ts';
+import { formatDate, formatPeriode, ui } from '../i18n/ui.ts';
+import { filAriane, racine } from '../utils/schema.ts';
+
+import imageSeminaire from '../images/photos/seminaire.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const contenu = {
+  en: {
+    title: 'Japanese Acupuncture Workshops & Courses | Sebastian Brousse',
+    description: 'Workshops and courses with Sebastian Brousse: Japanese moxibustion in the moxa garden, Shonishin for parents and practitioners, in France and England.',
+    surtitre: 'Workshops · Courses',
+    h1: 'Workshops & courses',
+    kanjiSens: 'Learning',
+    intro: [
+      'Sebastian teaches Shonishin in England and in France, and is developing small workshops to learn safe home care with Japanese moxa, starting in his moxa garden in Brittany.',
+    ],
+    avenir: 'Upcoming workshops',
+    aucun: 'No workshop is scheduled at the moment. To be told about the next dates, send Sebastian a message.',
+    passes: 'Past workshops',
+    dates: 'Dates',
+    lieu: 'Place',
+    langue: 'Language',
+    pourQui: 'For whom',
+    tarif: 'Fee',
+    inscrire: 'Register',
+    interesse: 'I am interested',
+    sujet: 'Workshop',
+    langues: { en: 'English', fr: 'French', both: 'English and French' },
+    enseignerTitre: 'Teaching',
+    enseigner: [
+      'Alongside his clinical work, Sebastian takes part in advanced Toyohari training groups in Europe and in Japan, and teaches Shonishin to practitioners in England and in France.',
+      'If you are an acupuncturist or a health professional interested in Japanese paediatric acupuncture, do get in touch to hear about the next courses.',
+    ],
+    seminaireAlt: 'A practitioner demonstrating Japanese acupuncture techniques to a group during a seminar',
+  },
+  fr: {
+    title: 'Ateliers et formations en acupuncture japonaise | Sebastian Brousse',
+    description: "Ateliers et formations avec Sebastian Brousse : moxibustion japonaise au jardin de moxa, Shonishin pour les parents et les praticiens, en France et en Angleterre.",
+    surtitre: 'Ateliers · Formations',
+    h1: 'Ateliers & formations',
+    kanjiSens: 'Apprendre',
+    intro: [
+      "Sebastian enseigne le Shonishin en France et en Angleterre, et développe de petits ateliers pour apprendre les soins à la maison avec la moxa japonaise, en commençant dans son jardin de moxa en Bretagne.",
+    ],
+    avenir: 'Les prochains ateliers',
+    aucun: "Aucun atelier n'est programmé pour le moment. Pour être informé des prochaines dates, envoyez un message à Sebastian.",
+    passes: 'Ateliers passés',
+    dates: 'Dates',
+    lieu: 'Lieu',
+    langue: 'Langue',
+    pourQui: 'Pour qui',
+    tarif: 'Tarif',
+    inscrire: "S'inscrire",
+    interesse: 'Je suis intéressé·e',
+    sujet: 'Atelier',
+    langues: { en: 'anglais', fr: 'français', both: 'français et anglais' },
+    enseignerTitre: 'Enseignement',
+    enseigner: [
+      "En parallèle de son activité au cabinet, Sebastian suit des groupes de formation avancée en Toyohari en Europe et au Japon, et enseigne le Shonishin aux praticiens en France et en Angleterre.",
+      "Vous êtes acupuncteur ou professionnel de santé et l'acupuncture pédiatrique japonaise vous intéresse ? Contactez Sebastian pour connaître les prochaines formations.",
+    ],
+    seminaireAlt: "Une praticienne montre des techniques d'acupuncture japonaise à un groupe pendant un séminaire",
+  },
+};
+
+const t = contenu[lang];
+const choix = (en?: string | null, fr?: string | null) => (lang === 'fr' && fr ? fr : en ?? '');
+const aujourdhui = new Date();
+aujourdhui.setHours(0, 0, 0, 0);
+
+const tous = (await getCollection('workshops', ({ data }) => data.published)).map((w) => w.data);
+const fin = (w: (typeof tous)[number]) => w.end ?? w.start;
+const aVenir = tous
+  .filter((w) => !fin(w) || fin(w)! >= aujourdhui)
+  // Datés d'abord, dans l'ordre ; « dates à venir » ensuite
+  .sort((a, b) => (a.start?.getTime() ?? Infinity) - (b.start?.getTime() ?? Infinity));
+const passes = tous
+  .filter((w) => fin(w) && fin(w)! < aujourdhui)
+  .sort((a, b) => fin(b)!.getTime() - fin(a)!.getTime());
+
+const datesDe = (w: (typeof tous)[number]) => {
+  const texte = choix(w.dates_en, w.dates_fr);
+  if (w.start && w.end && w.end.getTime() !== w.start.getTime()) return [formatPeriode(w.start, w.end, lang), texte].filter(Boolean).join(' · ');
+  if (w.start) return [formatDate(w.start, lang), texte].filter(Boolean).join(' · ');
+  return texte;
+};
+
+const inscription = (w: (typeof tous)[number]) =>
+  w.booking_url || `mailto:${siteConfig.email}?subject=${encodeURIComponent(`${t.sujet} : ${choix(w.title_en, w.title_fr)}`)}`;
+
+// Données structurées : les ateliers datés sont des événements
+const evenements = aVenir.filter((w) => w.start).map((w) => ({
+  "@type": "Event",
+  "name": choix(w.title_en, w.title_fr),
+  "description": choix(w.summary_en, w.summary_fr),
+  "startDate": w.start!.toISOString().slice(0, 10),
+  ...(w.end ? { "endDate": w.end.toISOString().slice(0, 10) } : {}),
+  "eventAttendanceMode": w.country === 'online' ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": w.country === 'online'
+    ? { "@type": "VirtualLocation", "url": urlAbsolue('workshops', lang) }
+    : { "@type": "Place", "name": w.place || (w.country === 'uk' ? 'Bristol' : 'Sainte-Anne-sur-Vilaine'), "address": w.place || (w.country === 'uk' ? 'Bristol, United Kingdom' : 'Sainte-Anne-sur-Vilaine, France') },
+  "organizer": { "@id": `${racine}/#praticien` },
+  "url": urlAbsolue('workshops', lang),
+  "inLanguage": w.language === 'both' ? ['en', 'fr'] : w.language,
+}));
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang} page="workshops" schema={[filAriane('workshops', lang), ...evenements]}>
+  <PageEntete lang={lang} page="workshops" titre={t.h1} surtitre={t.surtitre} kanji="講習" kanjiSens={t.kanjiSens}>
+    {t.intro.map((p) => <p>{p}</p>)}
+  </PageEntete>
+
+  <section class="ateliers">
+    <h2>{t.avenir}</h2>
+    {aVenir.length === 0 && (
+      <p class="aucun">{t.aucun} <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
+    )}
+    {aVenir.map((w) => (
+      <article class="atelier" data-apparition>
+        {w.image && (
+          <Image src={w.image} alt={choix(w.image_alt_en, w.image_alt_fr)} widths={[400, 700]} sizes="(max-width: 800px) 90vw, 340px" />
+        )}
+        <div class="atelier-texte">
+          <h3>{choix(w.title_en, w.title_fr)}</h3>
+          <dl>
+            {datesDe(w) && <><dt>{t.dates}</dt><dd>{datesDe(w)}</dd></>}
+            {w.place && <><dt>{t.lieu}</dt><dd>{w.place}</dd></>}
+            <dt>{t.langue}</dt><dd>{t.langues[w.language]}</dd>
+            {choix(w.audience_en, w.audience_fr) && <><dt>{t.pourQui}</dt><dd>{choix(w.audience_en, w.audience_fr)}</dd></>}
+            {w.price && <><dt>{t.tarif}</dt><dd>{w.price}</dd></>}
+          </dl>
+          <p class="resume">{choix(w.summary_en, w.summary_fr)}</p>
+          {choix(w.details_en, w.details_fr).split(/\n\s*\n/).filter(Boolean).map((p) => <p>{p}</p>)}
+          <a class="bouton-fonce" href={inscription(w)}
+            target={w.booking_url ? '_blank' : undefined}
+            rel={w.booking_url ? 'noopener noreferrer' : undefined}
+          >{w.start ? t.inscrire : t.interesse}{w.booking_url && <span class="sr-only"> {ui[lang].newTab}</span>}</a>
+        </div>
+      </article>
+    ))}
+
+    {passes.length > 0 && (
+      <details class="passes">
+        <summary>{t.passes} ({passes.length})</summary>
+        <ul>
+          {passes.map((w) => <li><strong>{choix(w.title_en, w.title_fr)}</strong> · {datesDe(w)}{w.place && ` · ${w.place}`}</li>)}
+        </ul>
+      </details>
+    )}
+  </section>
+
+  <Section titre={t.enseignerTitre} image={imageSeminaire} imageAlt={t.seminaireAlt} fond>
+    {t.enseigner.map((p) => <p>{p}</p>)}
+    <a class="bouton-clair" href={lien('contact', lang)}>{lang === 'fr' ? 'Contacter Sebastian' : 'Contact Sebastian'}</a>
+  </Section>
+
+  <Appel lang={lang} />
+</BaseLayout>
+
+<style>
+.ateliers {
+  padding: var(--espace-section) var(--marge-page);
+}
+
+.aucun a {
+  color: var(--color-text-titre);
+  text-decoration: underline;
+}
+
+.atelier {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-trait);
+}
+
+.atelier:first-of-type {
+  border-top: 3px solid var(--color-marque);
+}
+
+.atelier :global(img) {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 8px solid var(--color-bg1);
+  box-shadow: var(--shadow-soft);
+}
+
+.atelier h3 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1.25rem;
+  margin: 0 0 1.25rem;
+  font-size: var(--text-sm);
+}
+
+dt {
+  font-weight: 700;
+  color: var(--color-text-titre);
+}
+
+dd {
+  margin: 0;
+}
+
+.resume {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+.atelier-texte p {
+  max-width: 65ch;
+}
+
+.passes {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-trait);
+}
+
+.passes summary {
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--color-text-titre);
+}
+
+.passes li {
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 800px) {
+  .atelier {
+    grid-template-columns: 1fr;
+  }
+
+  .atelier :global(img) {
+    max-width: 420px;
+  }
+}
+</style>

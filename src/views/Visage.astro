@@ -1,0 +1,110 @@
+---
+// Page « Facial acupuncture » / « Acupuncture faciale »
+// Pas de promesse esthétique chiffrée ni « anti-âge » (ASA / DGCCRF).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageEntete from '../components/PageEntete.astro';
+import Section from '../components/Section.astro';
+import CartesSoins from '../components/CartesSoins.astro';
+import Faq from '../components/Faq.astro';
+import Appel from '../components/Appel.astro';
+import { lien, type Lang } from '../i18n/routes.ts';
+import { cartesSoins } from '../i18n/soins.ts';
+import { filAriane, service, faqPage } from '../utils/schema.ts';
+
+import imageAiguille from '../images/photos/aiguille-tube.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const contenu = {
+  en: {
+    title: 'Japanese Facial Acupuncture in Bristol & Brittany | Sebastian Brousse',
+    description: 'Japanese facial acupuncture with Sebastian Brousse: very fine needles and gentle techniques for the face, within a relaxing whole-body treatment.',
+    surtitre: 'Biyō shinkyū',
+    h1: 'Japanese facial acupuncture',
+    kanjiSens: 'Face',
+    intro: [
+      'In Japan, facial acupuncture (biyō shinkyū, “beauty acupuncture”) is a treatment in its own right. Very fine needles and gentle techniques are applied to the face, always together with a treatment of the whole body.',
+      'For Sebastian, the face reflects the general state of health and energy: caring for one means caring for the other.',
+    ],
+    rdv: 'Book a facial acupuncture session',
+    seanceTitre: 'How a session goes',
+    seance: [
+      'Each session starts with a short assessment and a body treatment according to Toyohari meridian therapy, to bring calm and balance to the whole system.',
+      'Sebastian then treats the face with extremely fine needles, inserted very superficially, and with non-insertive techniques. The session ends with a time of rest. A full session lasts a little over an hour.',
+      'Facial acupuncture is usually given as a series of sessions. Sebastian will discuss with you what he suggests.',
+    ],
+    aiguilleAlt: 'A very fine acupuncture needle guided by a tube, held just above the skin',
+    attentesTitre: 'What to expect',
+    attentes: [
+      'Many people describe the session as a deep moment of relaxation and leave feeling rested. Sebastian does not promise cosmetic results: everyone is different, and the treatment is first and foremost a way of looking after yourself.',
+      'Very fine needles can occasionally leave a tiny bruise, which fades within a few days. It is best not to plan the session just before an important event.',
+    ],
+    precaution: 'Please tell Sebastian about any skin condition, recent cosmetic procedure or medical treatment before your session.',
+    faqTitre: 'Frequently asked questions',
+    faq: [
+      { question: 'Does facial acupuncture hurt?', reponse: 'The needles used for the face are among the finest available and are inserted very superficially. Most people feel very little, and many fall asleep during the session.' },
+      { question: 'Can I wear make-up afterwards?', reponse: 'It is best to come without make-up and to wait until the following day before applying make-up again, to let the skin rest.' },
+      { question: 'Why is the body treated too?', reponse: 'In Japanese acupuncture the face is never treated in isolation. The body treatment comes first, to calm and balance the whole person, and the facial treatment follows.' },
+    ],
+    autresTitre: 'Other treatments',
+  },
+  fr: {
+    title: 'Acupuncture faciale japonaise en Bretagne et à Bristol | S. Brousse',
+    description: "Acupuncture faciale japonaise avec Sebastian Brousse : aiguilles très fines et techniques douces pour le visage, dans un soin relaxant du corps entier.",
+    surtitre: 'Biyō shinkyū',
+    h1: "L'acupuncture faciale japonaise",
+    kanjiSens: 'Visage',
+    intro: [
+      "Au Japon, l'acupuncture du visage (biyō shinkyū, « acupuncture de beauté ») est un soin à part entière. Des aiguilles très fines et des techniques douces sont appliquées sur le visage, toujours avec un soin du corps entier.",
+      "Pour Sebastian, le visage reflète l'état général de santé et d'énergie : prendre soin de l'un, c'est prendre soin de l'autre.",
+    ],
+    rdv: "Réserver une séance d'acupuncture faciale",
+    seanceTitre: "Comment se passe une séance",
+    seance: [
+      "Chaque séance commence par un court bilan et un soin du corps selon la thérapie des méridiens Toyohari, pour apporter calme et équilibre à l'ensemble de l'organisme.",
+      "Sebastian soigne ensuite le visage avec des aiguilles extrêmement fines, posées très superficiellement, et avec des techniques sans piqûre. La séance se termine par un temps de repos. Une séance complète dure un peu plus d'une heure.",
+      "L'acupuncture faciale se pratique en général en une série de séances. Sebastian en parle avec vous.",
+    ],
+    aiguilleAlt: "Une aiguille d'acupuncture très fine guidée par un tube, juste au-dessus de la peau",
+    attentesTitre: "À quoi s'attendre",
+    attentes: [
+      "Beaucoup de personnes décrivent la séance comme un moment de profonde détente et repartent reposées. Sebastian ne promet pas de résultat esthétique : chacun est différent, et le soin est avant tout une façon de prendre soin de soi.",
+      "Les aiguilles très fines peuvent parfois laisser un minuscule bleu, qui disparaît en quelques jours. Mieux vaut éviter de prévoir la séance juste avant un événement important.",
+    ],
+    precaution: "Signalez à Sebastian, avant la séance, tout problème de peau, acte esthétique récent ou traitement médical en cours.",
+    faqTitre: 'Questions fréquentes',
+    faq: [
+      { question: "L'acupuncture faciale fait-elle mal ?", reponse: "Les aiguilles utilisées pour le visage comptent parmi les plus fines qui existent et sont posées très superficiellement. La plupart des personnes ne sentent presque rien, et beaucoup s'endorment pendant la séance." },
+      { question: 'Peut-on se maquiller après la séance ?', reponse: "Il vaut mieux venir sans maquillage et attendre le lendemain pour se maquiller de nouveau, afin de laisser la peau se reposer." },
+      { question: 'Pourquoi soigner aussi le corps ?', reponse: "En acupuncture japonaise, le visage n'est jamais soigné isolément. Le soin du corps vient d'abord, pour apaiser et équilibrer toute la personne, puis vient le soin du visage." },
+    ],
+    autresTitre: 'Les autres soins',
+  },
+};
+
+const t = contenu[lang];
+const schema = [filAriane('facial', lang), service('facial', lang, t.description), faqPage('facial', lang, t.faq)];
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang} page="facial" schema={schema}>
+  <PageEntete lang={lang} page="facial" titre={t.h1} surtitre={t.surtitre} kanji="美顔" kanjiSens={t.kanjiSens}>
+    {t.intro.map((p) => <p>{p}</p>)}
+    <a slot="boutons" class="bouton-fonce" href={lien('contact', lang)}>{t.rdv}</a>
+  </PageEntete>
+
+  <Section titre={t.seanceTitre} image={imageAiguille} imageAlt={t.aiguilleAlt} fond format="1 / 1">
+    {t.seance.map((p) => <p>{p}</p>)}
+  </Section>
+
+  <Section titre={t.attentesTitre}>
+    {t.attentes.map((p) => <p>{p}</p>)}
+    <div class="encadre"><p>{t.precaution}</p></div>
+  </Section>
+
+  <Faq titre={t.faqTitre} questions={t.faq} />
+
+  <CartesSoins lang={lang} titre={t.autresTitre} cartes={cartesSoins[lang]} exclure="facial" fond={false} />
+
+  <Appel lang={lang} />
+</BaseLayout>

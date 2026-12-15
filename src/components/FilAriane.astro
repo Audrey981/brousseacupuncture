@@ -1,34 +1,51 @@
 ---
-interface Props {
-  items: { label: string; href?: string }[];
-}
+import { lien, type Lang, type PageKey } from '../i18n/routes.ts';
+import { ui, nomsPages } from '../i18n/ui.ts';
 
-const { items } = Astro.props;
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props;
 ---
 
-<nav class="breadcrumb" aria-label="Fil d'ariane">
+<nav class="breadcrumb" aria-label={ui[lang].breadcrumb}>
   <ol>
-    {items.map((item) => (
-      <li>
-        {item.href ? <a href={item.href}>{item.label}</a> : <span>{item.label}</span>}
-      </li>
-    ))}
+    <li><a href={lien('home', lang)}>{ui[lang].home}</a></li>
+    <li><span aria-current="page">{nomsPages[page][lang]}</span></li>
   </ol>
 </nav>
 
 <style>
   .breadcrumb {
-    padding: 0.75rem var(--marge-page) 0;
-    background: var(--color-bg1);
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
+    margin-bottom: 1.5rem;
   }
+
   .breadcrumb ol {
     display: flex;
-    gap: 0.3rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .breadcrumb a { color: #666; }
-  .breadcrumb li:not(:last-child)::after { content: " > "; color: #999; }
+
+  .breadcrumb li {
+    font-size: var(--text-sm);
+    color: var(--color-text-doux);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-doux);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-text-titre);
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: "·";
+    margin-left: 0.4rem;
+    color: var(--color-marque);
+  }
 </style>

@@ -1,12 +1,20 @@
-<button id="back-to-top" aria-label="Retour en haut">↑</button>    
+---
+import { ui } from '../i18n/ui.ts';
+import type { Lang } from '../i18n/routes.ts';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<button id="back-to-top" type="button" aria-label={ui[lang].backToTop}>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
 
 <style>
-
-/* bouton pour remonter */
 #back-to-top {
   position: fixed;
   right: 1rem;
   bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
   border: none;
@@ -14,7 +22,6 @@
   background-color: var(--color-button);
   color: var(--color-button-text);
   box-shadow: var(--shadow-soft);
-  font-size: 1.2rem;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -33,19 +40,14 @@
 #back-to-top:focus-visible {
   background-color: color-mix(in oklch, var(--color-button) 80%, black);
 }
-
 </style>
 
 <script>
-    const backToTop = document.getElementById("back-to-top");
+const backToTop = document.getElementById("back-to-top");
 if (backToTop) {
   window.addEventListener("scroll", () => {
-    if (window.scrollY > window.innerHeight / 2) {
-      backToTop.classList.add("visible");
-    } else {
-      backToTop.classList.remove("visible");
-    }
-  });
+    backToTop.classList.toggle("visible", window.scrollY > window.innerHeight / 2);
+  }, { passive: true });
   backToTop.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });

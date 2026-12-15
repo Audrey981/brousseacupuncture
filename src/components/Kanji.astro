@@ -1,0 +1,38 @@
+---
+// Caractères japonais décoratifs, dessinés en SVG (aucune police à charger).
+// Contours extraits de Shippori Mincho (SIL Open Font License) : voir src/data/kanji.json.
+// Caractères disponibles : 火土金水木道小児針灸鍼耳顔神東洋妊命写真講習連絡美和気
+import glyphes from '../data/kanji.json';
+
+interface Props {
+  texte: string;
+  /** Sens d'écriture : vertical (traditionnel) ou horizontal */
+  vertical?: boolean;
+  /** Taille d'un caractère (unité CSS) */
+  taille?: string;
+  /** Texte lu par les lecteurs d'écran ; vide = décoratif */
+  label?: string;
+  class?: string;
+}
+
+const { texte, vertical = true, taille = '4rem', label, class: classe } = Astro.props;
+const caracteres = [...texte].filter((c) => c in glyphes);
+const n = caracteres.length;
+const largeur = vertical ? 1000 : 1000 * n;
+const hauteur = vertical ? 1000 * n : 1000;
+---
+
+<svg
+  class:list={['kanji', classe]}
+  viewBox={`0 0 ${largeur} ${hauteur}`}
+  style={vertical ? `width:${taille};height:calc(${taille} * ${n})` : `height:${taille};width:calc(${taille} * ${n})`}
+  fill="currentColor"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  {caracteres.map((c, i) => (
+    <path d={(glyphes as Record<string, string>)[c]} transform={vertical ? `translate(0 ${i * 1000})` : `translate(${i * 1000} 0)`} />
+  ))}
+</svg>

@@ -1,0 +1,141 @@
+---
+// Page « Moxibustion »
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageEntete from '../components/PageEntete.astro';
+import Section from '../components/Section.astro';
+import CartesSoins from '../components/CartesSoins.astro';
+import Faq from '../components/Faq.astro';
+import Appel from '../components/Appel.astro';
+import { lien, type Lang } from '../i18n/routes.ts';
+import { cartesSoins } from '../i18n/soins.ts';
+import { filAriane, service, faqPage } from '../utils/schema.ts';
+
+import imageMoxa from '../images/photos/moxa-dos.jpg';
+import imageArmoise from '../images/photos/armoise.jpg';
+import imagePoint from '../images/photos/point-e36.jpg';
+import imagePied from '../images/photos/soin-pied.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const contenu = {
+  en: {
+    title: 'Japanese Moxibustion (Moxa) in Bristol & Brittany | Sebastian Brousse',
+    description: 'Japanese moxibustion with Sebastian Brousse: the gentle warmth of mugwort, in the clinic and as safe home care. Moxa garden workshops in Brittany.',
+    surtitre: 'Okyū',
+    h1: 'Japanese moxibustion',
+    kanjiSens: 'Moxa',
+    intro: [
+      'Moxibustion warms acupuncture points with moxa, the soft wool made from the dried leaves of mugwort (Artemisia). In Japan it is as important as needles, and is practised with great refinement.',
+      'The sensation is a pleasant, penetrating warmth. Moxa is used with adults and with children, in the clinic and, once you have been shown how, at home.',
+    ],
+    rdv: 'Book a session',
+    imageAlt: 'Small cones of moxa smoking gently on the upper back during a treatment',
+    japonTitre: 'The Japanese way',
+    japon: [
+      'Japanese moxa is a very fine, golden grade of mugwort. Sebastian rolls tiny cones, sometimes no bigger than a grain of rice, and places them on carefully chosen points. They are removed or put out as soon as the warmth is felt, so the skin is warmed without being burnt.',
+      'Other techniques use a moxa stick held above the skin, or warming moxa placed on a small support. Sebastian learnt these methods in Japan in 2009 with Masakazu Ikeda, and continues to practise them within Toyohari meridian therapy.',
+    ],
+    armoiseAlt: 'A mugwort plant with its finely cut leaves and roots, the plant used to make moxa',
+    jardinTitre: 'From the garden to the treatment',
+    jardin: [
+      'Sebastian grows mugwort plants originally from Japan in his moxa garden in Brittany. He is preparing small workshops to follow every step together: growing, harvesting and preparing the plant, then using moxa safely for home care.',
+      'Each participant will leave with a first moxa kit for home treatments and a potted mugwort plant to start their own.',
+    ],
+    jardinLien: 'See the workshops',
+    maisonTitre: 'Moxa at home',
+    maison: [
+      'Between sessions, Sebastian may show you or your child\'s parent how to use moxa safely at home on one or two points, for example the point below the knee shown in the photo, located with the width of four fingers.',
+      'He explains how to light and hold the moxa, how long to warm each point, and how to put it out safely.',
+    ],
+    pointAlt: 'A hand placed below the knee to locate an acupuncture point by finger widths, the point marked with a small sun',
+    piedAlt: 'A small Japanese instrument placed on the sole of the foot during a treatment',
+    precaution: 'Moxa produces heat and smoke: always follow the instructions you are given, never leave lit moxa unattended, and keep it away from children\'s reach. Moxibustion is not used on the face, and is adapted during pregnancy.',
+    faqTitre: 'Frequently asked questions',
+    faq: [
+      { question: 'Does moxibustion burn?', reponse: 'No. The moxa is removed or put out as soon as you feel the warmth, and the techniques Sebastian uses are designed to warm the skin without burning it. Tell him at once if anything feels too hot.' },
+      { question: 'Is the smoke unpleasant?', reponse: 'Moxa has a herbal smell, a little like sage or incense. Japanese moxa is very fine and produces only a little smoke; the treatment room is aired after each session.' },
+      { question: 'Can children have moxa?', reponse: 'Yes, moxa can be used with children, in very small amounts and with great care. It is often combined with Shonishin.' },
+      { question: 'Can I do moxa at home?', reponse: 'Yes, once Sebastian has shown you how. He gives you precise instructions on which points to use, for how long and how to do it safely. The moxa garden workshops are also designed to teach safe home care.' },
+    ],
+    autresTitre: 'Other treatments',
+  },
+  fr: {
+    title: 'Moxibustion japonaise (moxa) en Bretagne et à Bristol | S. Brousse',
+    description: "Moxibustion japonaise avec Sebastian Brousse : la chaleur douce de l'armoise, au cabinet et en soins à la maison. Ateliers au jardin de moxa, près de Redon.",
+    surtitre: 'Okyū',
+    h1: 'La moxibustion japonaise',
+    kanjiSens: 'Moxa',
+    intro: [
+      "La moxibustion réchauffe les points d'acupuncture avec la moxa, une laine douce obtenue à partir des feuilles séchées de l'armoise (Artemisia). Au Japon, elle a autant d'importance que les aiguilles et se pratique avec un grand raffinement.",
+      "La sensation est celle d'une chaleur agréable et pénétrante. La moxa s'utilise avec les adultes comme avec les enfants, au cabinet et, une fois les gestes appris, à la maison.",
+    ],
+    rdv: 'Prendre rendez-vous',
+    imageAlt: "De petits cônes de moxa fument doucement sur le haut du dos pendant un soin",
+    japonTitre: 'La manière japonaise',
+    japon: [
+      "La moxa japonaise est une qualité très fine et dorée d'armoise. Sebastian roule de minuscules cônes, parfois pas plus gros qu'un grain de riz, et les pose sur des points choisis avec soin. Ils sont retirés ou éteints dès que la chaleur est perçue : la peau est réchauffée sans être brûlée.",
+      "D'autres techniques utilisent un bâton de moxa tenu au-dessus de la peau, ou une moxa chauffante posée sur un petit support. Sebastian a appris ces méthodes au Japon en 2009 auprès de Masakazu Ikeda, et les pratique dans le cadre de la thérapie des méridiens Toyohari.",
+    ],
+    armoiseAlt: "Un plant d'armoise avec ses feuilles finement découpées et ses racines, la plante qui sert à faire la moxa",
+    jardinTitre: 'Du jardin au soin',
+    jardin: [
+      "Sebastian cultive dans son jardin de moxa, en Bretagne, des armoises originaires du Japon. Il prépare de petits ateliers pour suivre ensemble toutes les étapes : la culture, la récolte et la transformation de la plante, jusqu'à l'utilisation de la moxa en toute sécurité pour les soins à la maison.",
+      "Chaque participant repartira avec un premier kit de moxa pour les soins à domicile et un plant d'armoise en pot pour commencer sa propre culture.",
+    ],
+    jardinLien: 'Voir les ateliers',
+    maisonTitre: 'La moxa à la maison',
+    maison: [
+      "Entre les séances, Sebastian peut vous montrer, à vous ou aux parents d'un enfant, comment utiliser la moxa à la maison en toute sécurité sur un ou deux points, par exemple le point situé sous le genou que montre la photo, repéré à quatre largeurs de doigts.",
+      "Il explique comment allumer et tenir la moxa, combien de temps réchauffer chaque point et comment l'éteindre sans risque.",
+    ],
+    pointAlt: "Une main posée sous le genou pour repérer un point d'acupuncture en largeurs de doigts, le point marqué d'un petit soleil",
+    piedAlt: "Un petit instrument japonais posé sous la plante du pied pendant un soin",
+    precaution: "La moxa produit de la chaleur et de la fumée : suivez toujours les consignes données, ne laissez jamais une moxa allumée sans surveillance et rangez-la hors de portée des enfants. La moxibustion ne se pratique pas sur le visage et s'adapte pendant la grossesse.",
+    faqTitre: 'Questions fréquentes',
+    faq: [
+      { question: 'La moxibustion brûle-t-elle ?', reponse: "Non. La moxa est retirée ou éteinte dès que vous sentez la chaleur, et les techniques utilisées par Sebastian réchauffent la peau sans la brûler. Dites-le-lui tout de suite si c'est trop chaud." },
+      { question: 'La fumée est-elle désagréable ?', reponse: "La moxa a une odeur végétale, un peu comme la sauge ou l'encens. La moxa japonaise, très fine, produit peu de fumée, et la salle de soin est aérée après chaque séance." },
+      { question: 'Les enfants peuvent-ils recevoir de la moxa ?', reponse: "Oui, la moxa s'utilise avec les enfants, en très petite quantité et avec beaucoup de précautions. Elle accompagne souvent le Shonishin." },
+      { question: 'Peut-on faire de la moxa chez soi ?', reponse: "Oui, après que Sebastian vous a montré comment faire. Il vous donne des consignes précises : quels points, combien de temps, et comment procéder en toute sécurité. Les ateliers au jardin de moxa sont aussi pensés pour apprendre les soins à la maison." },
+    ],
+    autresTitre: 'Les autres soins',
+  },
+};
+
+const t = contenu[lang];
+const schema = [filAriane('moxibustion', lang), service('moxibustion', lang, t.description), faqPage('moxibustion', lang, t.faq)];
+---
+
+<BaseLayout title={t.title} description={t.description} lang={lang} page="moxibustion" schema={schema}>
+  <PageEntete lang={lang} page="moxibustion" titre={t.h1} surtitre={t.surtitre} kanji="灸" kanjiSens={t.kanjiSens} image={imageMoxa} imageAlt={t.imageAlt}>
+    {t.intro.map((p) => <p>{p}</p>)}
+    <a slot="boutons" class="bouton-fonce" href={lien('contact', lang)}>{t.rdv}</a>
+  </PageEntete>
+
+  <Section titre={t.japonTitre} image={imagePied} imageAlt={t.piedAlt} fond format="3 / 4">
+    {t.japon.map((p) => <p>{p}</p>)}
+  </Section>
+
+  <Section titre={t.jardinTitre} image={imageArmoise} imageAlt={t.armoiseAlt} inverse format="4 / 5">
+    {t.jardin.map((p) => <p>{p}</p>)}
+    <a class="bouton-clair" href={lien('workshops', lang)}>{t.jardinLien}</a>
+  </Section>
+
+  <Section titre={t.maisonTitre} image={imagePoint} imageAlt={t.pointAlt} fond format="3 / 4" cadrage="center 55%">
+    {t.maison.map((p) => <p>{p}</p>)}
+    <div class="encadre encadre-blanc"><p>{t.precaution}</p></div>
+  </Section>
+
+  <Faq titre={t.faqTitre} questions={t.faq} fond={false} />
+
+  <CartesSoins lang={lang} titre={t.autresTitre} cartes={cartesSoins[lang]} exclure="moxibustion" />
+
+  <Appel lang={lang} />
+</BaseLayout>
+
+<style>
+  .encadre-blanc {
+    background: var(--color-bg1);
+  }
+</style>
