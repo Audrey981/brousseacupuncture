@@ -33,6 +33,8 @@ export interface Cabinet {
   pays: 'FR' | 'GB';
   paysNom: { en: string; fr: string };
   /** Lien vers la carte (nouvel onglet, rien n'est chargé sur le site) */
+  /** Lien « Voir sur une carte » (page Contact et données structurées).
+   *  Quand la fiche Google Business Profile existe : y mettre son lien de partage (maps.app.goo.gl/…). */
   carteUrl: string;
   /** Villes et secteurs desservis (textes et données structurées) */
   zone: string[];

@@ -70,6 +70,9 @@ Pour un lien interne : `lien('contact', lang)` (de `src/i18n/routes.ts`), jamais
   le même téléphone et un lien vers `https://brousseacupuncture.com/contact` (Bristol) et
   `https://brousseacupuncture.com/fr/contact` (France). Les horaires « saisonniers » s'y indiquent
   en fermetures temporaires.
+  Une fois les fiches créées, remplacer `carteUrl` de chaque cabinet dans `src/config/site.ts`
+  par le lien de partage de la fiche (bouton « Partager » dans Google Maps) : il sert au lien
+  « Voir sur une carte » de la page Contact et au champ `hasMap` des données structurées.
 
 ## Pages CMS (espace d'édition de Sebastian)
 

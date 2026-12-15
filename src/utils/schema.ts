@@ -34,6 +34,8 @@ export function cabinet(c: Cabinet, lang: Lang, image: string) {
       : `Gentle Japanese acupuncture for babies, children and adults in ${c.ville}.`,
     "image": image,
     "url": urlAbsolue('contact', lang),
+    // Lien de la carte : à remplacer par celui de la fiche Google Business Profile (site.ts, carteUrl)
+    "hasMap": c.carteUrl,
     "telephone": siteConfig.telephone,
     "email": siteConfig.email,
     "founder": { "@id": `${racine}/#praticien` },
