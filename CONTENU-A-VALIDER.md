@@ -10,8 +10,8 @@ modifient dans Pages CMS.
 
 ## 1. Informations manquantes (bloquantes)
 
-- [ ] **Hébergeur pour les mentions légales** : raison sociale et adresse d'Amen
-      (`src/config/site.ts`, champ `hebergeur`, actuellement « À COMPLÉTER »).
+- [ ] **Nom de domaine et hébergement** à prendre, puis raison sociale et adresse de l'hébergeur
+      pour les mentions légales (`src/config/site.ts`, `hebergeurs.production`, actuellement « À COMPLÉTER »).
 - [ ] **Périodes à Bristol** : le calendrier ne contient que les périodes en France.
       Faut-il annoncer les périodes anglaises, ou dire simplement « le reste de l'année à Bristol » ?
 - [ ] **Tarifs en Angleterre** (en £) : la page Contact invite pour l'instant à « demander les tarifs en vigueur à Bristol ».
@@ -66,7 +66,7 @@ puis validée par Audrey. En attendant, les deux langues sont un premier jet.
 
 ## 6. Avant la mise en ligne
 
-- [ ] Changer le mot de passe cPanel / FTP du compte Amen (il figurait en clair dans un PDF transmis).
+- [ ] Changer le mot de passe cPanel / FTP de l'hébergement de l'ancien site (il figurait en clair dans un PDF transmis).
 - [ ] Créer un compte FTP/SFTP dédié au site et le renseigner dans les secrets GitHub (voir README).
 - [ ] Deux fiches Google Business Profile (Bristol et Sainte-Anne-sur-Vilaine).
 - [ ] Redirection de l'ancien domaine acupuncture-enfants.fr vers https://brousseacupuncture.com/fr

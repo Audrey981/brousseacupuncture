@@ -14,10 +14,11 @@ export const hebergeurs = {
     adresse: "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
     site: "https://pages.github.com",
   },
-  amen: {
-    nom: "À COMPLÉTER (raison sociale d'Amen, voir les mentions légales d'amen.fr)",
+  /** Hébergement définitif : pas encore choisi. À remplir avant la mise en ligne. */
+  production: {
+    nom: "À COMPLÉTER (hébergeur)",
     adresse: "À COMPLÉTER",
-    site: "https://www.amen.fr",
+    site: "",
   },
 } as const;
 
@@ -98,7 +99,7 @@ export const siteConfig = {
     directeurPublication: "Sebastian Brousse",
     identiteGraphique: "",
   },
-  hebergeur: hebergeurs.amen as { nom: string; adresse: string; site: string },
+  hebergeur: hebergeurs.production as { nom: string; adresse: string; site: string },
 
   // Crédits affichés dans le pied de page
   creditsPhotos: null as null | { nom: string; url?: string },

@@ -1,5 +1,5 @@
 // Construit un lien interne qui fonctionne avec ou sans préfixe de base
-// (ex. « /mon-depot » sur GitHub Pages, « / » chez OVH ou Amen).
+// (ex. « /mon-depot » sur GitHub Pages, « / » sur l'hébergement définitif).
 export function withBase(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   const clean = path.replace(/^\/+/, '');

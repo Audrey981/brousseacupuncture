@@ -1,16 +1,20 @@
 # Construction et mise en ligne du site.
 #
-# - À chaque push sur main (dont chaque enregistrement dans Pages CMS) :
-#     préproduction sur GitHub Pages (noindex) + production chez Amen.
-# - Chaque nuit : reconstruction de la production, pour que les périodes et ateliers
-#   passés disparaissent d'eux-mêmes du site.
+# Les deux envois sont désactivés tant qu'ils ne sont pas activés dans le dépôt
+# (Settings → Secrets and variables → Actions), pour que rien n'échoue avant
+# le choix de l'hébergement :
 #
-# Réglages dans le dépôt (Settings → Secrets and variables → Actions) :
-#   Variables : AMEN_DEPLOY = true (active l'envoi chez Amen)
-#               AMEN_HOST (ex. lhcpXXXX.webapps.net), AMEN_REMOTE_DIR (ex. public_html)
-#               AMEN_PROTOCOL = sftp (par défaut) ou ftps (FTP chiffré, si SSH n'est pas disponible)
-#   Secrets :   AMEN_USER, AMEN_PASSWORD (identifiants du compte d'hébergement)
-# Préproduction : Settings → Pages → Source : « GitHub Actions ».
+# - Préproduction (GitHub Pages, noindex) : variable PREPRODUCTION = true
+#   et Settings → Pages → Source : « GitHub Actions ».
+# - Production (hébergement mutualisé, envoi en SFTP ou FTPS) :
+#     Variables : DEPLOIEMENT = true
+#                 FTP_HOST (serveur indiqué par l'hébergeur), FTP_DIR (ex. public_html)
+#                 FTP_PROTOCOL = sftp (par défaut) ou ftps (si SSH n'est pas disponible)
+#     Secrets :   FTP_USER, FTP_PASSWORD (identifiants du compte d'hébergement)
+#
+# Déclenchement : à chaque push sur main (dont chaque enregistrement dans Pages CMS),
+# et chaque nuit pour la production, afin que les périodes et ateliers passés
+# disparaissent d'eux-mêmes du site.
 name: Construction et mise en ligne
 
 on:
@@ -35,7 +39,7 @@ env:
 jobs:
   # ── Préproduction (GitHub Pages, non indexée) ──
   preproduction:
-    if: github.event_name != 'schedule'
+    if: vars.PREPRODUCTION == 'true' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -74,9 +78,9 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # ── Production (hébergement Amen) ──
+  # ── Production (hébergement mutualisé) ──
   production:
-    if: vars.AMEN_DEPLOY == 'true'
+    if: vars.DEPLOIEMENT == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Récupération du code
@@ -102,34 +106,34 @@ jobs:
       - name: Installation de lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Envoi chez Amen
+      - name: Envoi chez l'hébergeur
         env:
-          LFTP_PASSWORD: ${{ secrets.AMEN_PASSWORD }}
-          AMEN_USER: ${{ secrets.AMEN_USER }}
-          AMEN_HOST: ${{ vars.AMEN_HOST }}
-          AMEN_REMOTE_DIR: ${{ vars.AMEN_REMOTE_DIR }}
-          AMEN_PROTOCOL: ${{ vars.AMEN_PROTOCOL || 'sftp' }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_HOST: ${{ vars.FTP_HOST }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+          FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL || 'sftp' }}
         run: |
           set -euo pipefail
-          if [ -z "$AMEN_HOST" ] || [ -z "$AMEN_USER" ] || [ -z "$LFTP_PASSWORD" ] || [ -z "$AMEN_REMOTE_DIR" ]; then
-            echo "::error::Réglages Amen incomplets (AMEN_HOST, AMEN_REMOTE_DIR, AMEN_USER, AMEN_PASSWORD)"; exit 1
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ] || [ -z "$FTP_DIR" ]; then
+            echo "::error::Réglages incomplets (FTP_HOST, FTP_DIR, FTP_USER, FTP_PASSWORD)"; exit 1
           fi
-          if [ "$AMEN_PROTOCOL" = "ftps" ]; then
-            URL="ftp://$AMEN_HOST"
+          if [ "$FTP_PROTOCOL" = "ftps" ]; then
+            URL="ftp://$FTP_HOST"
             REGLAGES="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes;"
           else
-            URL="sftp://$AMEN_HOST"
-            mkdir -p ~/.ssh && ssh-keyscan -H "$AMEN_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+            URL="sftp://$FTP_HOST"
+            mkdir -p ~/.ssh && ssh-keyscan -H "$FTP_HOST" >> ~/.ssh/known_hosts 2>/dev/null
             REGLAGES="set sftp:auto-confirm no;"
           fi
           # Le mot de passe est lu dans LFTP_PASSWORD (--env-password) : il n'apparaît ni dans
           # la commande ni dans les journaux. --delete retire les anciens fichiers du site,
           # sauf les dossiers propres à l'hébergeur (.well-known, cgi-bin…).
-          lftp --env-password -u "$AMEN_USER" "$URL" -e "
+          lftp --env-password -u "$FTP_USER" "$URL" -e "
             $REGLAGES
             set net:max-retries 3; set net:timeout 30;
             mirror --reverse --delete --verbose=1 --parallel=4 \
               --exclude-glob .well-known/ --exclude-glob cgi-bin/ --exclude-glob .ftpquota \
               --exclude-glob .user.ini --exclude-glob error_log \
-              dist/ $AMEN_REMOTE_DIR/;
+              dist/ $FTP_DIR/;
             bye"

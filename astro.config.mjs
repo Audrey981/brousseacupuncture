@@ -5,7 +5,7 @@ import { siteConfig } from './src/config/site.ts';
 import { pageDepuisChemin, urlAbsolue, langues, locales } from './src/i18n/routes.ts';
 
 // BASE_PATH : préfixe des URL quand le site n'est pas à la racine du domaine
-// (ex. « /mon-depot » pour un site de projet GitHub Pages). Vide chez Amen.
+// (ex. « /mon-depot » pour un site de projet GitHub Pages). Vide sur l'hébergement définitif.
 const base = process.env.BASE_PATH || '/';
 
 // Pages exclues du plan du site
@@ -16,7 +16,7 @@ export default defineConfig({
   base,
   trailingSlash: 'never',
   // « contact.html » plutôt que « contact/index.html » : URL sans « / » final
-  // sur GitHub Pages comme sur Apache (Amen), voir public/.htaccess.
+  // sur GitHub Pages comme sur Apache (production), voir public/.htaccess.
   build: { format: 'file' },
   // Scripts toujours servis en fichiers .js (jamais intégrés dans le HTML),
   // pour respecter la politique de sécurité « script-src 'self' ».

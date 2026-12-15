@@ -82,8 +82,8 @@ const t = {
       <h2>{t.hebergement}</h2>
       <p>
         {h.nom}<br />
-        {h.adresse}<br />
-        <a href={h.site} target="_blank" rel="noopener noreferrer">{h.site}<span class="sr-only"> {nt}</span></a>
+        {h.adresse}
+        {h.site && <><br /><a href={h.site} target="_blank" rel="noopener noreferrer">{h.site}<span class="sr-only"> {nt}</span></a></>}
       </p>
 
       <h2>{t.propriete}</h2>

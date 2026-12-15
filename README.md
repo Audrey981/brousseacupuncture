@@ -6,7 +6,8 @@ installé une moitié de l'année à **Bristol** (Angleterre) et l'autre à **Sa
 
 Astro, site statique bilingue (anglais par défaut, français sous `/fr`), **sans cookie,
 sans traceur, sans ressource chargée depuis un site tiers**. Contenus modifiables par Sebastian
-dans **Pages CMS** ; mise en ligne automatique chez **Amen** après chaque modification.
+dans **Pages CMS** ; mise en ligne automatique chez l'hébergeur après chaque modification
+(hébergement et nom de domaine pas encore pris : voir « Mise en ligne »).
 
 À relire avec Sebastian avant la mise en ligne : [`CONTENU-A-VALIDER.md`](CONTENU-A-VALIDER.md).
 
@@ -84,52 +85,65 @@ Configuration : `.pages.yml`. Sebastian peut modifier, sans toucher au code :
 Les champs se terminent par « (anglais) » ou « (français) ». L'anglais est obligatoire ;
 si le français est vide, le site français reprend l'anglais.
 
-Mise en place :
-1. Se connecter sur [app.pagescms.org](https://app.pagescms.org) avec le compte GitHub qui possède le dépôt.
-2. Installer l'application GitHub « Pages CMS » sur le dépôt `brousseacupuncture` uniquement.
-3. Inviter Sebastian (par e-mail) depuis Pages CMS : il n'a pas besoin de compte GitHub.
+Mise en place (à faire **dans l'organisation GitHub de Sebastian**, une fois le dépôt transféré) :
+1. Se connecter sur [app.pagescms.org](https://app.pagescms.org) avec un compte GitHub
+   propriétaire de l'organisation.
+2. Installer l'application GitHub « Pages CMS » **sur l'organisation**, en ne lui donnant accès
+   qu'au dépôt `brousseacupuncture`.
+3. Depuis Pages CMS, inviter les autres personnes qui doivent éditer (par e-mail).
+
+L'installation d'une application GitHub est liée au compte ou à l'organisation qui possède
+le dépôt : une installation faite sur le compte d'Audrey ne suit pas le dépôt lors du transfert.
 
 Chaque enregistrement crée un commit sur `main`, ce qui relance la mise en ligne (2 à 3 minutes).
 Le site est aussi reconstruit chaque nuit : les périodes et ateliers passés disparaissent d'eux-mêmes.
 
 ## Mise en ligne
 
-Workflow : `.github/workflows/deploy.yml`.
+Workflow : `.github/workflows/deploy.yml`. **Les deux envois sont désactivés par défaut** :
+tant que rien n'est réglé, un push sur `main` ne fait rien échouer.
 
-### Préproduction (GitHub Pages)
-**Settings → Pages → Source : GitHub Actions.** Site en `noindex`, `robots.txt` bloquant.
-(GitHub Pages sur un dépôt privé demande une offre payante : sinon, rendre le dépôt public
-— il ne contient aucun secret — ou ignorer la préproduction.)
+Les réglages se font dans **Settings → Secrets and variables → Actions** du dépôt,
+dans l'organisation de Sebastian (ses identifiants d'hébergement restent ainsi à son nom).
 
-### Production (Amen)
-Dans **Settings → Secrets and variables → Actions** :
+### Préproduction (GitHub Pages, facultative)
+1. Settings → Pages → Source : **GitHub Actions**.
+2. Variable `PREPRODUCTION` = `true`.
+
+Site en `noindex`, `robots.txt` bloquant. GitHub Pages sur un dépôt **privé** demande une offre
+payante (GitHub Team) : sinon, rendre le dépôt public — il ne contient aucun secret — ou s'en passer.
+
+### Production (hébergement mutualisé, une fois choisi)
 
 | Type | Nom | Valeur |
 | :-- | :-- | :-- |
-| Variable | `AMEN_DEPLOY` | `true` (active l'envoi) |
-| Variable | `AMEN_HOST` | serveur indiqué par Amen (ex. `lhcpXXXX.webapps.net`) |
-| Variable | `AMEN_REMOTE_DIR` | dossier racine du domaine (souvent `public_html`) |
-| Variable | `AMEN_PROTOCOL` | `sftp` (par défaut) ou `ftps` si l'accès SSH n'est pas activé chez Amen |
-| Secret | `AMEN_USER` | identifiant FTP/SFTP |
-| Secret | `AMEN_PASSWORD` | mot de passe FTP/SFTP |
+| Variable | `DEPLOIEMENT` | `true` (active l'envoi) |
+| Variable | `FTP_HOST` | serveur indiqué par l'hébergeur |
+| Variable | `FTP_DIR` | dossier racine du domaine (souvent `public_html` ou `www`) |
+| Variable | `FTP_PROTOCOL` | `sftp` (par défaut) ou `ftps` si l'accès SSH n'est pas disponible |
+| Secret | `FTP_USER` | identifiant FTP/SFTP |
+| Secret | `FTP_PASSWORD` | mot de passe FTP/SFTP |
 
 **Les identifiants ne vont jamais dans le dépôt**, seulement dans les secrets GitHub.
 De préférence un compte FTP dédié, limité au dossier du site.
 
 L'envoi ne se fait que si `check-externes` et `check-seo` passent. `--delete` retire les anciens
-fichiers (le site WordPress précédent n'est pas concerné : il était sur un autre domaine),
-sauf `.well-known/` et `cgi-bin/`. Penser à activer le certificat SSL (Let's Encrypt) chez Amen.
+fichiers du dossier, sauf `.well-known/` et `cgi-bin/`. Penser à activer le certificat SSL
+(Let's Encrypt) chez l'hébergeur, et à compléter `hebergeurs.production` dans `src/config/site.ts`
+(mentions légales).
 
-`public/.htaccess` (testé sur Apache 2.4) : HTTPS forcé, redirection de `www.` vers le domaine nu,
-URL sans `.html` ni `/` final, vraie page 404, en-têtes de sécurité, cache longue durée pour `/_astro/`.
+`public/.htaccess` (testé sur Apache 2.4, le serveur des offres mutualisées courantes) :
+HTTPS forcé, redirection de `www.` vers le domaine nu, URL sans `.html` ni `/` final,
+vraie page 404, en-têtes de sécurité, cache longue durée pour `/_astro/`.
 
 ## Transfert du dépôt à Sebastian (fin de projet)
 
-1. Settings → General → Transfer ownership → compte GitHub de Sebastian.
-2. Recréer les **secrets** `AMEN_USER` / `AMEN_PASSWORD` et vérifier les **variables** (elles suivent le
-   dépôt, mais les secrets doivent être vérifiés).
-3. Réinstaller l'application **Pages CMS** sur le compte de Sebastian et réinviter les éditeurs.
-4. Vérifier Settings → Pages (préproduction) et lancer le workflow à la main (Actions → Run workflow).
+1. Sebastian crée son compte GitHub puis une organisation (offre gratuite), et invite Audrey
+   comme membre ou propriétaire pour la suite du projet.
+2. Audrey : Settings → General → Transfer ownership → l'organisation de Sebastian.
+3. Dans l'organisation : installer Pages CMS (voir plus haut), puis, quand l'hébergement existe,
+   saisir les variables et secrets de production.
+4. Lancer le workflow à la main (Actions → Construction et mise en ligne → Run workflow) et vérifier le site.
 
 ## Charte graphique
 

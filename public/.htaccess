@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# Configuration Apache pour l'hébergement mutualisé Amen.
+# Configuration Apache pour l'hébergement de production (mutualisé Apache).
 # Le contenu de dist/ (dont ce fichier) se dépose à la racine du site
 # (envoi automatique par .github/workflows/deploy.yml). Sans effet sur GitHub Pages.
 # ─────────────────────────────────────────────────────────────
