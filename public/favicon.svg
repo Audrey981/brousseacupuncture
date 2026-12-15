@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
-  <title>Logo d'exemple</title>
-  <circle cx="60" cy="60" r="60" fill="#4f7894"/>
-  <circle cx="60" cy="60" r="31" fill="none" stroke="#d8edf6" stroke-width="8"/>
-  <circle cx="60" cy="60" r="10" fill="#b5921b"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ><circle cx="100" cy="100" r="70" fill="none" stroke="#A4A5AA" stroke-width="9"/><circle cx="100.00" cy="30.00" r="27" fill="#A4A5AA"/><circle cx="166.57" cy="78.37" r="27" fill="#A4A5AA"/><circle cx="141.14" cy="156.63" r="27" fill="#A4A5AA"/><circle cx="58.86" cy="156.63" r="27" fill="#A4A5AA"/><circle cx="33.43" cy="78.37" r="27" fill="#A4A5AA"/><circle cx="100" cy="100" r="26" fill="#fff" stroke="#A4A5AA" stroke-width="4"/><path fill="#A4A5AA" d="M100 74 A26 26 0 0 1 100 126 A13.0 13.0 0 0 1 100 100 A13.0 13.0 0 0 0 100 74Z"/><circle cx="100" cy="87.0" r="4" fill="#A4A5AA"/><circle cx="100" cy="113.0" r="4" fill="#fff"/></svg>

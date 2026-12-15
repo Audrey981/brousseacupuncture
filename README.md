@@ -173,7 +173,9 @@ Sous-ensembles latins hébergés dans `src/fonts/`. Les kanji ne dépendent d'au
 Les photos de l'ancien site étaient de faible définition et sans originaux. Elles ont été
 agrandies et nettoyées :
 - photos **sans visage** : Real-ESRGAN (agrandissement ×4 par réseau de neurones) ;
-- photos **avec visage** : EDSR + accentuation légère, plus fidèle (Real-ESRGAN « invente » des traits).
+- photos **avec visage** : EDSR + accentuation légère, plus fidèle (Real-ESRGAN « invente » des traits) ;
+- **portrait** : Real-ESRGAN pour le fond, visage restauré par CodeFormer (fidélité maximale,
+  mélangé à 60 % avec l'agrandissement simple pour garder les vrais traits).
 
 Le résultat reste limité : de nouvelles photos (portrait, cabinet de Bristol, jardin de moxa)
 amélioreront nettement le site. Photos de Sandra Bullock exclues (droits).

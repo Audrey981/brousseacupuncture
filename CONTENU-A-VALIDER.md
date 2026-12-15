@@ -52,6 +52,10 @@ Repris du dépliant et de l'ancien site, à confirmer **à jour en 2027** :
       japonais, le groupe du séminaire Toyohari. Accord pour la diffusion en ligne ? Noms à créditer ?
 - [ ] Photos de grossesse (page Fertilité) : accord des personnes.
 - [ ] Crédits photo éventuels (photographe de l'ancien site ?).
+- [ ] **Portrait (accueil et À propos)** : le visage a été restauré par une IA de restauration de visages
+      (CodeFormer), réglée au plus près de l'original et mélangée à la photo agrandie. Sebastian doit
+      confirmer qu'il se reconnaît. La photo en herboristerie (visage trop petit pour être restauré)
+      n'est plus sur la page À propos, seulement en vignette dans la galerie.
 - [ ] Idéalement : nouvelles photos en bonne définition (portrait récent, cabinet de Bristol,
       jardin de moxa). Les photos actuelles ont été améliorées mais restent limitées.
 
@@ -60,7 +64,9 @@ Repris du dépliant et de l'ancien site, à confirmer **à jour en 2027** :
 Sebastian fournira sa version anglaise ; la traduction française sera faite à partir de celle-ci,
 puis validée par Audrey. En attendant, les deux langues sont un premier jet.
 
-- [ ] Relecture du ton (première personne dans les actualités, troisième personne sur les pages).
+- [ ] Relecture du ton : tout est écrit **à la première personne** (« je »). Seuls les titres de pages,
+      les descriptions pour Google et les textes alternatifs des images gardent « Sebastian Brousse »,
+      pour le référencement et l'accessibilité.
 - [ ] Orthographe retenue : **moxibustion** (forme la plus recherchée en anglais comme en français),
       « moxa » pour la matière.
 

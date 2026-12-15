@@ -26,10 +26,10 @@ const contenu = {
     h1: 'Workshops & courses',
     kanjiSens: 'Learning',
     intro: [
-      'Sebastian teaches Shonishin in England and in France, and is developing small workshops to learn safe home care with Japanese moxa, starting in his moxa garden in Brittany.',
+      'I teach Shonishin in England and in France, and I am developing small workshops to learn safe home care with Japanese moxa, starting in my moxa garden in Brittany.',
     ],
     avenir: 'Upcoming workshops',
-    aucun: 'No workshop is scheduled at the moment. To be told about the next dates, send Sebastian a message.',
+    aucun: 'No workshop is scheduled at the moment. To be told about the next dates, just send me a message.',
     passes: 'Past workshops',
     dates: 'Dates',
     lieu: 'Place',
@@ -42,7 +42,7 @@ const contenu = {
     langues: { en: 'English', fr: 'French', both: 'English and French' },
     enseignerTitre: 'Teaching',
     enseigner: [
-      'Alongside his clinical work, Sebastian takes part in advanced Toyohari training groups in Europe and in Japan, and teaches Shonishin to practitioners in England and in France.',
+      'Alongside my work in the clinic, I take part in advanced Toyohari training groups in Europe and in Japan, and teach Shonishin to practitioners in England and in France.',
       'If you are an acupuncturist or a health professional interested in Japanese paediatric acupuncture, do get in touch to hear about the next courses.',
     ],
     seminaireAlt: 'A practitioner demonstrating Japanese acupuncture techniques to a group during a seminar',
@@ -54,10 +54,10 @@ const contenu = {
     h1: 'Ateliers & formations',
     kanjiSens: 'Apprendre',
     intro: [
-      "Sebastian enseigne le Shonishin en France et en Angleterre, et développe de petits ateliers pour apprendre les soins à la maison avec la moxa japonaise, en commençant dans son jardin de moxa en Bretagne.",
+      "J'enseigne le Shonishin en France et en Angleterre, et je développe de petits ateliers pour apprendre les soins à la maison avec la moxa japonaise, en commençant dans mon jardin de moxa en Bretagne.",
     ],
     avenir: 'Les prochains ateliers',
-    aucun: "Aucun atelier n'est programmé pour le moment. Pour être informé des prochaines dates, envoyez un message à Sebastian.",
+    aucun: "Aucun atelier n'est programmé pour le moment. Pour être informé des prochaines dates, envoyez-moi simplement un message.",
     passes: 'Ateliers passés',
     dates: 'Dates',
     lieu: 'Lieu',
@@ -70,8 +70,8 @@ const contenu = {
     langues: { en: 'anglais', fr: 'français', both: 'français et anglais' },
     enseignerTitre: 'Enseignement',
     enseigner: [
-      "En parallèle de son activité au cabinet, Sebastian suit des groupes de formation avancée en Toyohari en Europe et au Japon, et enseigne le Shonishin aux praticiens en France et en Angleterre.",
-      "Vous êtes acupuncteur ou professionnel de santé et l'acupuncture pédiatrique japonaise vous intéresse ? Contactez Sebastian pour connaître les prochaines formations.",
+      "En parallèle de mon activité au cabinet, je suis des groupes de formation avancée en Toyohari en Europe et au Japon, et j'enseigne le Shonishin aux praticiens en France et en Angleterre.",
+      "Vous êtes acupuncteur ou professionnel de santé et l'acupuncture pédiatrique japonaise vous intéresse ? Contactez-moi pour connaître les prochaines formations.",
     ],
     seminaireAlt: "Une praticienne montre des techniques d'acupuncture japonaise à un groupe pendant un séminaire",
   },
@@ -166,7 +166,7 @@ const evenements = aVenir.filter((w) => w.start).map((w) => ({
 
   <Section titre={t.enseignerTitre} image={imageSeminaire} imageAlt={t.seminaireAlt} fond>
     {t.enseigner.map((p) => <p>{p}</p>)}
-    <a class="bouton-clair" href={lien('contact', lang)}>{lang === 'fr' ? 'Contacter Sebastian' : 'Contact Sebastian'}</a>
+    <a class="bouton-clair" href={lien('contact', lang)}>{lang === 'fr' ? 'Me contacter' : 'Get in touch'}</a>
   </Section>
 
   <Appel lang={lang} />
