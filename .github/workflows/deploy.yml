@@ -69,6 +69,10 @@ jobs:
       - name: Contrôle (aucune ressource externe, aucun traceur)
         run: npm run check-externes
 
+      # GitHub Pages : /fr est aussi un dossier, il y cherche index.html
+      - name: Accueil français pour GitHub Pages
+        run: cp dist/fr.html dist/fr/index.html
+
       - name: Envoi du site
         uses: actions/upload-pages-artifact@v3
         with:
