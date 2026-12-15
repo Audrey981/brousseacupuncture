@@ -168,7 +168,7 @@ des cartes, actualités, cabinets et sous-menu ; FAQ en lignes avec rond rouge ;
 l'en-tête ; pied de page à filet de 3 px et titres de colonnes en police de titre ; petites capitales
 espacées (sous le nom, menu mobile, sens des kanji) ; encadré à barre rouge ; interlignes 1,75 / 1,25 ;
 soulignement rouge animé dans le menu ; bouton de langue à contour fin ; fil d'Ariane avec « · » ;
-cartes de soins sans photo, avec kanji. Repris du modèle : tailles de texte, boutons, arrondis
+cartes de soins sans photo, avec kanji ; ombre douce sous les photos. Repris du modèle : tailles de texte, boutons, arrondis
 (12 px images et cartes, 20 px boutons), espacements, photos sans cadre.
 
 ## Polices
