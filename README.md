@@ -10,6 +10,7 @@ dans **Pages CMS** ; mise en ligne automatique chez l'hébergeur après chaque m
 (hébergement et nom de domaine pas encore pris : voir « Mise en ligne »).
 
 À relire avec Sebastian avant la mise en ligne : [`CONTENU-A-VALIDER.md`](CONTENU-A-VALIDER.md).
+Mots-clés visés par chaque page : [`MOTS-CLES.md`](MOTS-CLES.md).
 
 ## Commandes
 

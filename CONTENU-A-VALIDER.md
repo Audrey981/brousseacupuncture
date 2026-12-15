@@ -38,6 +38,10 @@ Repris du dépliant et de l'ancien site, à confirmer **à jour en 2027** :
 
 ## 3. Pratique (à vérifier par Sebastian)
 
+- [ ] **« Acupuncteur » en France** : l'acupuncture y est juridiquement un acte médical. Confirmer avec
+      Sebastian (et l'UFPMTC) la façon dont il peut se présenter sur le site français (voir `MOTS-CLES.md`).
+- [ ] Quartier de Bristol du cabinet (BS16 1BN), pour la page Contact et la fiche Google.
+
 - [ ] **Auriculothérapie** : techniques réellement utilisées (aiguilles, graines, aimants, pression…),
       durée de la séance, utilisation chez l'enfant. Texte écrit sans source, page entièrement à relire.
 - [ ] **Acupuncture faciale** : « une séance complète dure un peu plus d'une heure », nombre de séances conseillé.

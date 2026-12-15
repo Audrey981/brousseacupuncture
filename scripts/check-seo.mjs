@@ -63,7 +63,11 @@ for (const page of pages) {
   if (!noindex) {
     if (titre) titres.set(titre, [...(titres.get(titre) || []), page]);
     if (desc) descriptions.set(desc, [...(descriptions.get(desc) || []), page]);
-    if (desc && (desc.length < 70 || desc.length > 170)) avert(page, `meta description de ${desc.length} caractères (idéal : 120 à 160)`);
+    // Longueurs réelles (entités HTML décodées) : Google coupe les titres vers 60 caractères
+    // et les descriptions vers 160.
+    const texte = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    if (titre && texte(titre).length > 60) avert(page, `titre de ${texte(titre).length} caractères (60 au plus)`);
+    if (desc && (texte(desc).length < 120 || texte(desc).length > 160)) avert(page, `meta description de ${texte(desc).length} caractères (120 à 160)`);
   }
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (!noindex && h1 !== 1) err(page, `${h1} titre(s) H1 (il en faut un seul)`);
