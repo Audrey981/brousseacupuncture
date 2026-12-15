@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { withBase } from '../utils/url.ts';
+import { siteConfig } from '../config/site.ts';
+import logoIcone from '../images/logo.svg';
+
+// Raccourcis pour retrouver son chemin : les pages principales du menu, sauf l'accueil
+const raccourcis = siteConfig.navigation.filter((l) => l.href !== '');
+---
+
+<BaseLayout
+  title="Page introuvable"
+  description="Cette page n'existe pas ou n'est plus disponible."
+  noindex
+>
+  <section class="erreur-404">
+    <div class="contenu">
+      <Image src={logoIcone} alt="" height={120} class="logo-404" loading="eager" />
+
+      <p class="surtitre">Erreur 404</p>
+      <h1>Cette page est introuvable</h1>
+
+      <p class="intro">
+        La page que vous cherchez n'existe pas ou n'est plus disponible.
+        Revenez à l'accueil, ou choisissez directement ce qui vous intéresse.
+      </p>
+
+      <div class="boutons">
+        <a href={withBase('')} class="bouton-fonce">Retourner à l'accueil</a>
+        {siteConfig.telephone && (
+          <a href={`tel:${siteConfig.telephone}`} class="bouton-clair">Appeler le {siteConfig.telephoneAffiche}</a>
+        )}
+      </div>
+
+      <nav aria-label="Pages principales">
+        <ul class="raccourcis">
+          {raccourcis.map((lien) => (
+            <li><a href={withBase(lien.href)}>{lien.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .erreur-404 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65vh;
+    padding: clamp(3rem, 8vw, 5rem) 5%;
+    background: var(--color-bg1);
+    color: var(--color-text);
+    text-align: center;
+  }
+
+  .contenu {
+    width: min(100%, 720px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo-404 {
+    width: 120px;
+    height: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  .surtitre {
+    margin: 0 0 0.5rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-titre);
+  }
+
+  h1 {
+    margin: 0 0 1.25rem;
+    max-width: none;
+  }
+
+  .intro {
+    max-width: 34rem;
+    margin: 0 0 1.5rem;
+    line-height: 1.7;
+  }
+
+  .boutons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .boutons a {
+    margin: 0;
+  }
+
+  .raccourcis {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--color-bg2);
+    list-style: none;
+  }
+
+  .raccourcis a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-titre);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .raccourcis a:hover,
+  .raccourcis a:focus-visible {
+    text-decoration-thickness: 2px;
+  }
+</style>
