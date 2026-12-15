@@ -30,11 +30,12 @@
   --color-gris-fonce: var(--color-text);
   --bg-marble: var(--color-bg2);
 
-  --text-sm: clamp(1rem, 0.15vw + 0.97rem, 1.0625rem);       /* 16px → 17px */
-  --text-base: clamp(1.125rem, 0.3vw + 1.06rem, 1.3125rem);  /* 18px → 21px */
-  --text-lg: clamp(1.3rem, 0.5vw + 1.2rem, 1.55rem);         /* 21px → 25px */
-  --text-xl: clamp(1.7rem, 1.4vw + 1.4rem, 2.4rem);          /* 27px → 38px */
-  --text-2xl: clamp(2.1rem, 2.4vw + 1.5rem, 3.25rem);        /* 34px → 52px */
+  /* Tailles du modèle astro-template */
+  --text-sm: clamp(1rem, 0.15vw + 0.98rem, 1.0625rem);      /* 16px → 17px */
+  --text-base: clamp(1.25rem, 0.2vw + 1.2rem, 1.375rem);    /* 20px → 22px */
+  --text-lg: clamp(1.375rem, 0.5vw + 1.28rem, 1.625rem);    /* 22px → 26px */
+  --text-xl: clamp(1.75rem, 1.4vw + 1.45rem, 2.6rem);       /* 28px → 41.6px */
+  --text-2xl: clamp(2.25rem, 2.4vw + 1.6rem, 3.5rem);       /* 36px → 56px */
 
   --line-body: 1.75;
   --line-heading: 1.25;
@@ -48,9 +49,9 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
 
-  --radius-md: 4px;
-  --radius-lg: 2px;
-  --radius-bouton: 10px;
+  /* Arrondis du modèle : photos et cartes 12px, boutons 20px */
+  --radius-md: 12px;
+  --radius-lg: 20px;
 
   --shadow-soft: 0 6px 18px oklch(0.3 0.05 20 / 0.12);
 }
@@ -243,7 +244,7 @@ select:focus-visible {
   /* Aligné sur le texte au-dessus : espace en haut seulement */
   margin: 1.5rem 0 0;
   border: 2px solid var(--color-bg1);
-  border-radius: var(--radius-bouton);
+  border-radius: var(--radius-lg);
   background-color: var(--color-button);
   color: var(--color-button-text);
   box-shadow: none;
@@ -272,7 +273,7 @@ select:focus-visible {
   /* Aligné sur le texte au-dessus : espace en haut seulement */
   margin: 1.5rem 0 0;
   border: 2px solid var(--color-text-titre);
-  border-radius: var(--radius-bouton);
+  border-radius: var(--radius-lg);
   background-color: transparent;
   color: var(--color-text-titre);
   font: inherit;
@@ -431,6 +432,7 @@ select:focus-visible {
 .encadre {
   padding: 1.25rem 1.5rem;
   border-left: 3px solid var(--color-marque);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background: var(--color-bg2);
 }
 
