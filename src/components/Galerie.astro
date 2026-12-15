@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { ui } from '../i18n/ui.ts';
 import type { Lang } from '../i18n/routes.ts';
@@ -31,6 +31,12 @@ const {
 const n = creations.length;
 const colonnes = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
 const t = ui[lang];
+
+// Version agrandie de chaque photo, générée à la construction (l'original n'est pas
+// copié dans le site s'il n'est utilisé nulle part ailleurs).
+const agrandies = await Promise.all(
+  creations.map((c) => getImage({ src: c.image, width: Math.min(c.image.width, 1600), format: 'webp' }))
+);
 ---
 
 <section class="galerie-section">
@@ -49,7 +55,7 @@ const t = ui[lang];
             class="galerie-button"
             type="button"
             data-index={index}
-            data-image={creation.image.src}
+            data-image={agrandies[index].src}
             data-alt={creation.imageAlt}
             aria-label={`${t.enlarge} ${creation.imageAlt}`}
           >
