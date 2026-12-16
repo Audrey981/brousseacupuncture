@@ -48,3 +48,16 @@ liens externes en nouvel onglet avec `.sr-only`, icônes SVG en trait, aucune re
 - Textes propres à chaque page et au client (communes, délais, chantiers réels), pas de texte générique.
 - Après chaque `npm run build` : `npm run check-externes`, `npm run check-seo`, `npm run check-securite`
   et `npm run check-accessibilite` doivent passer ; `npm run audits` avant une livraison (ajoute Lighthouse).
+
+## Rappels à faire à Audrey en début de séance
+
+Au début de la prochaine séance de travail sur ce site depuis son ordinateur (ThinkPad),
+rappeler à Audrey les points ci-dessous, puis retirer de cette liste ceux qui sont faits.
+
+- Installer une fois le navigateur des audits : `npx playwright install chromium`
+  (pour `npm run check-accessibilite`, `npm run check-performance` et `npm run audits`).
+- Sous Windows, les scripts npm de `package.json` (`ASTRO_TELEMETRY_DISABLED=1 astro …`) ne
+  fonctionnent pas tels quels : les adapter (par exemple avec `cross-env`) avant de travailler.
+- Mettre à jour les actions du workflow (`.github/workflows/deploy.yml`) : GitHub signale que
+  `actions/checkout@v4`, `setup-node@v4`, `configure-pages@v5`, `upload-pages-artifact@v3` et
+  `deploy-pages@v4` utilisent Node.js 20, en fin de vie.
