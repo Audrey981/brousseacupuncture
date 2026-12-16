@@ -24,6 +24,13 @@ Mots-clés visés par chaque page : [`MOTS-CLES.md`](MOTS-CLES.md).
 | `npm run preview` | Prévisualise `dist/` |
 | `npm run check-externes` | Vérifie `dist/` : aucune ressource externe, aucun script inline, aucun traceur |
 | `npm run check-seo` | Vérifie `dist/` : canoniques, hreflang réciproques, plan du site, H1, titres, images, JSON-LD, Open Graph |
+| `npm run check-securite` | Aucun secret dans le dépôt, en-têtes de sécurité et HTTPS dans `.htaccess`, pas de script dans le HTML, aucune faille élevée dans les dépendances |
+| `npm run check-accessibilite` | axe-core (WCAG 2.2 AA) sur toutes les pages, ordinateur et mobile |
+| `npm run check-performance` | Lighthouse mobile sur toutes les pages : performance ≥ 90, accessibilité, bonnes pratiques et SEO ≥ 95 |
+| `npm run audits` | Construit le site et lance tous les contrôles ci-dessus |
+
+Les audits d'accessibilité et de performance utilisent Chromium. Sur une nouvelle machine,
+l'installer une fois : `npx playwright install chromium`.
 
 ## Organisation
 
@@ -132,7 +139,7 @@ payante (GitHub Team) : sinon, rendre le dépôt public — il ne contient aucun
 **Les identifiants ne vont jamais dans le dépôt**, seulement dans les secrets GitHub.
 De préférence un compte FTP dédié, limité au dossier du site.
 
-L'envoi ne se fait que si `check-externes` et `check-seo` passent. `--delete` retire les anciens
+L'envoi ne se fait que si les contrôles passent (ressources externes, SEO, sécurité, accessibilité). `--delete` retire les anciens
 fichiers du dossier, sauf `.well-known/` et `cgi-bin/`. Penser à activer le certificat SSL
 (Let's Encrypt) chez l'hébergeur, et à compléter `hebergeurs.production` dans `src/config/site.ts`
 (mentions légales).
@@ -206,7 +213,11 @@ les actualités et ateliers saisis dans Pages CMS.
 
 ## Avant chaque mise en ligne
 
-Automatique : `npm run check-externes` et `npm run check-seo` (bloquants dans le workflow).
+Automatique, à chaque push (bloquants dans le workflow) : `check-externes`, `check-seo`,
+`check-securite`, `check-accessibilite`. Sur sa machine, avant une livraison : `npm run audits`
+(ajoute Lighthouse, trop variable sur les serveurs de GitHub pour bloquer l'envoi).
+Les scores 96 de la galerie et des ateliers viennent de l'apparition au défilement, mesurée
+pendant le fondu : ce n'est pas un défaut réel.
 
 À la main, une fois en ligne :
 - [ ] `http://`, `http://www.`, `https://www.` arrivent sur `https://brousseacupuncture.com/`.

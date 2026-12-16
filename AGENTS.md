@@ -46,4 +46,5 @@ liens externes en nouvel onglet avec `.sr-only`, icônes SVG en trait, aucune re
   cohérentes avec ce qui est affiché (nom, adresse, FAQ visibles sur la page). Open Graph sur chaque page.
 - Contenu dans le HTML (site statique), HTML sémantique (`header`, `nav`, `main`, `footer`, titres dans l'ordre).
 - Textes propres à chaque page et au client (communes, délais, chantiers réels), pas de texte générique.
-- Après chaque `npm run build` : `npm run check-externes` et `npm run check-seo` doivent passer.
+- Après chaque `npm run build` : `npm run check-externes`, `npm run check-seo`, `npm run check-securite`
+  et `npm run check-accessibilite` doivent passer ; `npm run audits` avant une livraison (ajoute Lighthouse).

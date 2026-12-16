@@ -12,6 +12,11 @@
 #                 FTP_PROTOCOL = sftp (par défaut) ou ftps (si SSH n'est pas disponible)
 #     Secrets :   FTP_USER, FTP_PASSWORD (identifiants du compte d'hébergement)
 #
+# Avant tout envoi, le travail « controles » construit le site et vérifie ressources externes,
+# SEO, sécurité et accessibilité : si un contrôle échoue, rien n'est mis en ligne.
+# (La performance se vérifie sur sa machine avec « npm run audits » : les scores
+# Lighthouse varient trop sur les serveurs partagés de GitHub.)
+#
 # Déclenchement : à chaque push sur main (dont chaque enregistrement dans Pages CMS),
 # et chaque nuit pour la production, afin que les périodes et ateliers passés
 # disparaissent d'eux-mêmes du site.
@@ -37,8 +42,46 @@ env:
   ASTRO_TELEMETRY_DISABLED: 1
 
 jobs:
+  # ── Contrôles (à chaque push et chaque nuit, avant tout envoi) ──
+  controles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      - name: Installation de Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Compilation
+        run: npm run build
+
+      - name: Ressources externes et SEO
+        run: |
+          npm run check-externes
+          npm run check-seo
+
+      # La nuit, une faille nouvellement publiée dans un outil de construction est signalée
+      # sans bloquer la reconstruction (dates et ateliers passés retirés du site).
+      - name: Sécurité
+        run: npm run check-securite
+        env:
+          DEPENDANCES_NON_BLOQUANTES: ${{ github.event_name == 'schedule' }}
+
+      - name: Installation du navigateur de test
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibilité (WCAG 2.2 AA, ordinateur et mobile)
+        run: npm run check-accessibilite
+
   # ── Préproduction (GitHub Pages, non indexée) ──
   preproduction:
+    needs: controles
     if: vars.PREPRODUCTION == 'true' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     environment:
@@ -84,6 +127,7 @@ jobs:
 
   # ── Production (hébergement mutualisé) ──
   production:
+    needs: controles
     if: vars.DEPLOIEMENT == 'true'
     runs-on: ubuntu-latest
     steps:
