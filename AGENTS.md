@@ -58,6 +58,3 @@ rappeler à Audrey les points ci-dessous, puis retirer de cette liste ceux qui s
   (pour `npm run check-accessibilite`, `npm run check-performance` et `npm run audits`).
 - Sous Windows, les scripts npm de `package.json` (`ASTRO_TELEMETRY_DISABLED=1 astro …`) ne
   fonctionnent pas tels quels : les adapter (par exemple avec `cross-env`) avant de travailler.
-- Mettre à jour les actions du workflow (`.github/workflows/deploy.yml`) : GitHub signale que
-  `actions/checkout@v4`, `setup-node@v4`, `configure-pages@v5`, `upload-pages-artifact@v3` et
-  `deploy-pages@v4` utilisent Node.js 20, en fin de vie.
