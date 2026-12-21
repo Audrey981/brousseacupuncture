@@ -205,11 +205,9 @@ sites savent dire clairement quoi et où. Le bon Hero fait les deux.
 **Vérification avant livraison** : capture du premier écran en 1366 × 768 et en 390 × 844.
 Sur chacune, on doit voir sans défiler : le H1, une vraie image, le bouton principal.
 
-> À faire sur ce site (page d'accueil, `src/views/Accueil.astro`) :
-> - sur ordinateur, les boutons « prendre rendez-vous » sont sous la ligne de flottaison
->   (titre sur quatre lignes + paragraphe) : raccourcir le titre ou le texte (règles 3 et 4) ;
-> - le visuel du Hero (soleil et cerisier) ne montre ni Sebastian ni un soin : envisager
->   une vraie photo (règle 2), à valider avec Sebastian.
+> Sur ce site (page d'accueil, `src/views/Accueil.astro`) : le soleil et le cerisier occupent le fond
+> du Hero, choix d'Audrey qui déroge à la règle 2 (identité japonaise). Le bouton est visible sans défiler
+> en 1366 × 768 et en 390 × 844 : le revérifier si le titre, l'accroche ou le bandeau s'allongent.
 
 ---
 

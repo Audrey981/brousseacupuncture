@@ -55,6 +55,9 @@ Repris du dépliant et de l'ancien site, à confirmer **à jour en 2027** :
 - [ ] **Personnes visibles** : la maman et l'enfant (galerie, page Bébés & enfants), le maître
       japonais, le groupe du séminaire Toyohari. Accord pour la diffusion en ligne ? Noms à créditer ?
 - [ ] Photos de grossesse (page Fertilité) : accord des personnes.
+- [ ] **Illustration du soleil et du cerisier** (accueil, appels à l'action, en-têtes, pied de page) : elle porte
+      une signature d'artiste, bien visible en bas à gauche du soleil. Qui l'a dessinée ? Sebastian a-t-il le droit
+      de l'utiliser en ligne ? Faut-il créditer l'auteur ? Ne pas effacer la signature.
 - [ ] Crédits photo éventuels (photographe de l'ancien site ?).
 - [ ] **Portrait (accueil et À propos)** : le visage a été restauré par une IA de restauration de visages
       (CodeFormer), réglée au plus près de l'original et mélangée à la photo agrandie. Sebastian doit

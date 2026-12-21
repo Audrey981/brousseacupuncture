@@ -54,7 +54,5 @@ liens externes en nouvel onglet avec `.sr-only`, icônes SVG en trait, aucune re
 Au début de la prochaine séance de travail sur ce site depuis son ordinateur (ThinkPad),
 rappeler à Audrey les points ci-dessous, puis retirer de cette liste ceux qui sont faits.
 
-- Installer une fois le navigateur des audits : `npx playwright install chromium`
-  (pour `npm run check-accessibilite`, `npm run check-performance` et `npm run audits`).
 - Sous Windows, les scripts npm de `package.json` (`ASTRO_TELEMETRY_DISABLED=1 astro …`) ne
   fonctionnent pas tels quels : les adapter (par exemple avec `cross-env`) avant de travailler.

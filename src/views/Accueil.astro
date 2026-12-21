@@ -7,7 +7,6 @@ import CartesSoins from '../components/CartesSoins.astro';
 import Actualites from '../components/Actualites.astro';
 import Faq from '../components/Faq.astro';
 import Appel from '../components/Appel.astro';
-import Kanji from '../components/Kanji.astro';
 import { siteConfig, villeCodePostal } from '../config/site.ts';
 import { lien, type Lang } from '../i18n/routes.ts';
 import { cartesSoins } from '../i18n/soins.ts';
@@ -27,13 +26,13 @@ const contenu = {
     description: 'Gentle Japanese acupuncture for babies, children and adults with Sebastian Brousse: Toyohari, Shonishin and moxibustion, in Bristol and in Brittany.',
     surtitre: 'Bristol · Brittany',
     h1: 'Japanese acupuncture, gentle for the whole family',
+    accroche: 'Extremely fine needles that often barely touch the skin, and no needles at all for children.',
     intro: [
       'Japanese meridian therapy is a refined and very gentle form of acupuncture. The needles are extremely fine and often barely touch the skin; for children, Shonishin uses no needles at all.',
       'I am Sebastian Brousse. I have practised since 2003 and trained in Japan, and I see babies, children and adults half of the year in Brittany, France, and the other half in Bristol, England.',
     ],
     rdv: 'Book a session',
     enfants: 'Treatments for children',
-    sakuraAlt: '',
     quoiTitre: 'What is Japanese acupuncture?',
     quoi: [
       'Acupuncture came to Japan from China over a thousand years ago and developed its own style there, with a strong emphasis on <strong>touch</strong>. Many Japanese practitioners were blind, and their sensitive hands shaped techniques that rely on feeling the pulse, the abdomen and the meridians before and during treatment.',
@@ -71,13 +70,13 @@ const contenu = {
     description: "Acupuncture japonaise douce pour bébés, enfants et adultes avec Sebastian Brousse : Toyohari, Shonishin et moxibustion, près de Redon et à Bristol.",
     surtitre: 'Bretagne · Bristol',
     h1: 'Acupuncture japonaise, en douceur pour toute la famille',
+    accroche: "Des aiguilles extrêmement fines, souvent à peine posées sur la peau, et aucune aiguille pour les enfants.",
     intro: [
       "La thérapie japonaise des méridiens est une forme d'acupuncture raffinée et très douce. Les aiguilles sont extrêmement fines et souvent à peine posées sur la peau ; pour les enfants, le Shonishin n'utilise aucune aiguille.",
       "Je suis Sebastian Brousse. Je pratique depuis 2003, je me suis formé au Japon, et je reçois bébés, enfants et adultes la moitié de l'année en Bretagne, à Sainte-Anne-sur-Vilaine, et l'autre moitié à Bristol, en Angleterre.",
     ],
     rdv: 'Prendre rendez-vous',
     enfants: 'Les soins pour enfants',
-    sakuraAlt: '',
     quoiTitre: "Qu'est-ce que l'acupuncture japonaise ?",
     quoi: [
       "Arrivée de Chine au Japon il y a plus de mille ans, l'acupuncture y a développé son propre style, qui accorde une grande place au <strong>toucher</strong>. De nombreux praticiens japonais étaient aveugles : leurs mains sensibles ont façonné des techniques fondées sur la palpation du pouls, du ventre et des méridiens, avant et pendant le soin.",
@@ -117,23 +116,25 @@ const liens = (html: string) => html.replace('{moxa}', lien('moxibustion', lang)
 ---
 
 <BaseLayout title={t.title} description={t.description} lang={lang} page="home" schema={faqPage('home', lang, t.faq)}>
+  {/* Hero : le soleil et le cerisier en fond, le texte posé dessus (image décorative, alt vide) */}
   <section class="hero">
+    <div class="hero-fond">
+      <Image src={sakura} alt="" widths={[820, 1240, 1640, 2200]} sizes="(max-width: 900px) 210vw, 125vw" loading="eager" fetchpriority="high" />
+    </div>
     <div class="hero-texte">
       <p class="surtitre">{t.surtitre}</p>
       <h1>{t.h1}</h1>
-      <div class="hero-intro">
-        {t.intro.map((p) => <p>{p}</p>)}
-      </div>
+      <p class="hero-accroche">{t.accroche}</p>
       <div class="hero-boutons">
         <a class="bouton-fonce" href={lien('contact', lang)}>{t.rdv}</a>
         <a class="bouton-clair" href={lien('children', lang)}>{t.enfants}</a>
       </div>
     </div>
-    <div class="hero-visuel">
-      <Image src={sakura} alt="" widths={[500, 900, 1400]} sizes="(max-width: 900px) 95vw, 620px" loading="eager" fetchpriority="high" />
-      <Kanji class="hero-kanji" texte="和" taille="clamp(3rem, 6vw, 4.5rem)" />
-    </div>
   </section>
+
+  <div class="presentation">
+    {t.intro.map((p) => <p>{p}</p>)}
+  </div>
 
   <Section titre={t.quoiTitre} image={imageAiguille} imageAlt={t.aiguilleAlt} format="4 / 5">
     {t.quoi.map((p) => <p set:html={liens(p)} />)}
@@ -166,17 +167,50 @@ const liens = (html: string) => html.replace('{moxa}', lien('moxibustion', lang)
 <style>
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
-  padding: clamp(2rem, 6vw, 4.5rem) var(--marge-page) var(--espace-section);
-  background: var(--color-bg1);
+  /* Moins que l'écran entier : on devine la suite et on pense à faire défiler */
+  min-height: clamp(30rem, 78vh, 50rem);
+  min-height: clamp(30rem, 78svh, 50rem);
+  padding: 2.5rem var(--marge-page);
+  background: linear-gradient(180deg, var(--color-bg1), var(--color-bg2));
 }
 
-.hero-intro p:first-child {
+/* Le masque estompe la branche de gauche, derrière le texte (contraste) */
+.hero-fond {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.1) 48%, #000 62%);
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.1) 48%, #000 62%);
+}
+
+/* Le centre du soleil (49 % / 45 % de l'image) est placé à 77 % de la largeur du hero */
+.hero-fond :global(img) {
+  position: absolute;
+  left: 77%;
+  top: 50%;
+  width: clamp(1150px, 125vw, 2200px);
+  max-width: none;
+  height: auto;
+  transform: translate(-49.3%, -44.6%);
+}
+
+.hero-texte {
+  max-width: min(50%, 36rem);
+}
+
+/* Un peu plus petit que les autres H1 : trois lignes, pour garder le bouton visible sans défiler */
+.hero h1 {
+  font-size: clamp(2.25rem, 1.2vw + 1.95rem, 3.1rem);
+}
+
+.hero-accroche {
   font-size: var(--text-lg);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .hero-boutons {
@@ -189,36 +223,38 @@ const liens = (html: string) => html.replace('{moxa}', lien('moxibustion', lang)
   margin-top: 0.5rem;
 }
 
-.hero-visuel {
-  position: relative;
+.presentation {
+  padding: var(--espace-section) var(--marge-page) 0;
 }
 
-.hero-visuel :global(img) {
-  width: 100%;
-  height: auto;
+.presentation p {
+  max-width: 70ch;
 }
 
-.hero-visuel :global(.hero-kanji) {
-  position: absolute;
-  right: 4%;
-  bottom: -18%;
-  color: var(--color-text);
-  opacity: 0.85;
-}
-
+/* Tablette et mobile : soleil en haut, texte dessous */
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: clamp(13.5rem, 56vw, 27rem) var(--marge-page) 2.5rem;
   }
 
-  .hero-visuel {
-    order: -1;
-    max-width: 560px;
-    margin-inline: auto;
+  .hero-fond {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-  .hero-visuel :global(.hero-kanji) {
-    display: none;
+  .hero-fond :global(img) {
+    left: 50%;
+    top: clamp(6.75rem, 28vw, 13.5rem);
+    width: clamp(700px, 190vw, 1500px);
+  }
+
+  .hero-texte {
+    max-width: 38rem;
+  }
+
+  .hero-accroche {
+    font-size: var(--text-base);
   }
 }
 </style>
