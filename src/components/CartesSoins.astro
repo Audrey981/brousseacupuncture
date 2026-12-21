@@ -7,6 +7,8 @@ import { nomsPages } from '../i18n/ui.ts';
 interface Carte { page: PageKey; kanji: string; texte: string }
 interface Props { lang: Lang; titre: string; intro?: string; cartes: Carte[]; exclure?: PageKey; fond?: boolean }
 const { lang, titre, intro, cartes, exclure, fond = true } = Astro.props;
+// Césure discrète (trait d'union invisible) : ce mot est plus large qu'une carte sur ordinateur
+const cesure = (nom: string) => nom.replace('Auriculothérapie', 'Auriculo\u00ADthérapie');
 const liste = cartes.filter((c) => c.page !== exclure);
 ---
 
@@ -18,7 +20,7 @@ const liste = cartes.filter((c) => c.page !== exclure);
       <li data-apparition>
         <a class="carte" href={lien(c.page, lang)}>
           <span class="carte-kanji"><Kanji texte={c.kanji} vertical={false} taille="2.6rem" /></span>
-          <span class="carte-titre">{nomsPages[c.page][lang]}</span>
+          <span class="carte-titre">{cesure(nomsPages[c.page][lang])}</span>
           <span class="carte-texte">{c.texte}</span>
           <span class="carte-fleche" aria-hidden="true">→</span>
         </a>

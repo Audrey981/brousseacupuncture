@@ -330,7 +330,7 @@ address {
 
 .tarifs-grille {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   gap: 2rem;
 }
 
@@ -378,6 +378,20 @@ tbody th {
 
   .periode-note {
     grid-column: 1;
+  }
+}
+
+/* Tableau des tarifs : doit tenir en entier sur les petits téléphones */
+@media (max-width: 420px) {
+  th,
+  td {
+    padding-inline: 0.45rem;
+  }
+}
+
+@media (max-width: 340px) {
+  table {
+    font-size: 0.875rem;
   }
 }
 </style>

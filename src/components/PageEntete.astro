@@ -189,4 +189,11 @@ const { lang, page, titre, surtitre, kanji, kanjiSens, image, imageAlt = '', cad
     padding-top: 1rem;
   }
 }
+
+/* Très petits écrans : les titres d'un seul mot long (« Auriculothérapie ») doivent tenir */
+@media (max-width: 360px) {
+  h1 {
+    font-size: calc(var(--text-2xl) * 0.88);
+  }
+}
 </style>
