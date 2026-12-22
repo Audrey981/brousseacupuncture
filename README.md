@@ -4,6 +4,9 @@ Site de **Sebastian Brousse**, acupuncteur japonais (Toyohari, Shonishin, moxibu
 installé une moitié de l'année à **Bristol** (Angleterre) et l'autre à **Sainte-Anne-sur-Vilaine**
 (Ille-et-Vilaine). Réalisé par Pas à page à partir du modèle `Audrey981/astro-template`.
 
+Dépôt : [`brousse-acupuncture/brousseacupuncture`](https://github.com/brousse-acupuncture/brousseacupuncture)
+(organisation GitHub de Sebastian). Préproduction : https://brousse-acupuncture.github.io/brousseacupuncture/
+
 Astro, site statique bilingue (anglais par défaut, français sous `/fr`), **sans cookie,
 sans traceur, sans ressource chargée depuis un site tiers**. Contenus modifiables par Sebastian
 dans **Pages CMS** ; mise en ligne automatique chez l'hébergeur après chaque modification
@@ -148,7 +151,13 @@ fichiers du dossier, sauf `.well-known/` et `cgi-bin/`. Penser à activer le cer
 HTTPS forcé, redirection de `www.` vers le domaine nu, URL sans `.html` ni `/` final,
 vraie page 404, en-têtes de sécurité, cache longue durée pour `/_astro/`.
 
-## Transfert du dépôt à Sebastian (fin de projet)
+## Transfert du dépôt à Sebastian
+
+Fait en décembre 2026 : `Audrey981/brousseacupuncture` → `brousse-acupuncture/brousseacupuncture`.
+Une copie locale clonée avant le transfert se met à jour avec :
+`git remote set-url origin https://github.com/brousse-acupuncture/brousseacupuncture.git`
+
+Étapes suivies :
 
 1. Sebastian crée son compte GitHub puis une organisation (offre gratuite), et invite Audrey
    comme membre ou propriétaire pour la suite du projet.
