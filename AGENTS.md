@@ -48,11 +48,3 @@ liens externes en nouvel onglet avec `.sr-only`, icônes SVG en trait, aucune re
 - Textes propres à chaque page et au client (communes, délais, chantiers réels), pas de texte générique.
 - Après chaque `npm run build` : `npm run check-externes`, `npm run check-seo`, `npm run check-securite`
   et `npm run check-accessibilite` doivent passer ; `npm run audits` avant une livraison (ajoute Lighthouse).
-
-## Rappels à faire à Audrey en début de séance
-
-Au début de la prochaine séance de travail sur ce site depuis son ordinateur (ThinkPad),
-rappeler à Audrey les points ci-dessous, puis retirer de cette liste ceux qui sont faits.
-
-- Sous Windows, les scripts npm de `package.json` (`ASTRO_TELEMETRY_DISABLED=1 astro …`) ne
-  fonctionnent pas tels quels : les adapter (par exemple avec `cross-env`) avant de travailler.
