@@ -83,6 +83,9 @@ const csp = [
 <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content={csp} />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Site conçu pour un affichage clair : les navigateurs qui « forcent » le mode sombre
+     (Chrome Android, Samsung Internet…) le laissent tel quel, logo et couleurs compris. -->
+<meta name="color-scheme" content="only light" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="preload" href={policeTexte} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={policeTitre} as="font" type="font/woff2" crossorigin />
